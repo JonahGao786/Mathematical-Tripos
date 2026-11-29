@@ -6,14 +6,14 @@ chapter: 4
 source_file: Ch4. Countability.pdf
 drive_file_id: 1BP8s-umleZR5F0W7zdTZInHoTPxS-Vfh
 source_url: https://drive.google.com/file/d/1BP8s-umleZR5F0W7zdTZInHoTPxS-Vfh/view
-source_pages: 7
+source_pages: 11
 tags: [lecture, numbers-and-sets]
 ---
 
 # Numbers and Sets — Chapter 4: Countability
 
 > [!abstract] Overview
-> Comparing the sizes of infinite sets. A set is countable if it is finite or in bijection with $\mathbb N$, i.e. if its elements can be listed $x_1,x_2,\dots$. Finite sets, $\mathbb N$ and $\mathbb Z$ are countable, and so is every subset of $\mathbb N$. Equivalently, $X$ is countable if it injects into $\mathbb N$, or if it is empty or $\mathbb N$ maps onto it. Subsets of countable sets, $\mathbb N\times\mathbb N$, $\mathbb Z^k$, countable unions of countable sets, $\mathbb Q$ and the algebraic numbers are all countable. But $\mathbb R$ is uncountable (diagonal argument), so there are uncountably many transcendental numbers; $\mathcal P(\mathbb N)$ is uncountable, and no set is in bijection with its power set.
+> Comparing the sizes of infinite sets. A set is countable if it is finite or in bijection with $\mathbb N$, i.e. if its elements can be listed $x_1,x_2,\dots$. Finite sets, $\mathbb N$ and $\mathbb Z$ are countable, and so is every subset of $\mathbb N$. Equivalently, $X$ is countable if it injects into $\mathbb N$, or if it is empty or $\mathbb N$ maps onto it. Subsets of countable sets, $\mathbb N\times\mathbb N$, $\mathbb Z^k$, countable unions of countable sets, $\mathbb Q$ and the algebraic numbers are all countable. But $\mathbb R$ is uncountable (diagonal argument), so there are uncountably many transcendental numbers; $\mathcal P(\mathbb N)$ is uncountable, and no set is in bijection with its power set. Finally, sizes are compared by injections, and the Schröder–Bernstein theorem turns injections both ways into a bijection.
 > Prerequisite: [[Numbers and Sets - Chapter 3 Sets, Functions and Relations]] (bijections, finite sets).
 
 ## Results index
@@ -33,6 +33,9 @@ tags: [lecture, numbers-and-sets]
 | [[#Corollary 9 — Transcendental numbers]] | $\mathbb R\setminus\mathbb A$ is uncountable | 5 |
 | [[#Theorem 10 — P(N) is uncountable]] | $S=\{n:n\notin S_n\}$; or inject $(0,1)$ via binary | 6 |
 | [[#Theorem 11 — No bijection between X and P(X)]] | $S=\{x:x\notin f(x)\}$ is never hit; no universal set; disjoint open intervals | 6–7 |
+| [[#Summary — proving (un)countability]] | list / inject / countable unions / use $\mathbb Q$; diagonalise / inject an uncountable set | 8 |
+| [[#Lemma 12 — Injections and surjections]] | for non-empty $A,B$: injection $A\to B$ $\iff$ surjection $B\to A$ | 8–9 |
+| [[#Theorem 13 — Schröder–Bernstein theorem]] | injections both ways $\Rightarrow$ a bijection; ancestor sequences; $[0,1]$ vs $[0,1]\cup[2,3]$ | 9–11 |
 
 ## 4.1 Countable sets
 
@@ -248,3 +251,101 @@ Then $S$ does not belong to the image of $f$, since for all $x\in X$, $S$ and $f
 
 > [!note] Explanation
 > One injection for Proof 2: send $A_i=(a_i,b_i)$ to the integer $\lfloor a_i\rfloor$. Two disjoint intervals of length $\ge1$ have left endpoints at least $1$ apart, so their values differ. Likewise $\lfloor na_i\rfloor/n\in\frac1n\mathbb Z$ works for length $\ge\frac1n$. Every interval has length $\ge\frac1n$ for some $n$, so the union over $n$ is the whole family. (Nondegenerate intervals are assumed, i.e. $a_i<b_i$.)
+
+## 4.3 Comparing sizes
+
+### Summary — proving (un)countability
+
+To show that a set $X$ is countable:
+1. list its elements;
+2. inject it into $\mathbb N$;
+3. use "a countable union of countable sets is countable";
+4. if it is "in / near" $\mathbb R$, consider $\mathbb Q$.
+
+To show that $X$ is not countable:
+1. run a diagonal argument on $X$;
+2. inject your favourite uncountable set into $X$.
+
+Intuitively, we think of "$A$ bijects with $B$" as saying that "$A$ and $B$ are of the same size", "$A$ injects into $B$" as saying that "$A$ is at most as big as $B$", and "$A$ surjects onto $B$" as saying that "$A$ is at least as big as $B$" (for $B\ne\varnothing$). For these interpretations to make sense, we need that if "$A$ is at most as big as $B$", then "$B$ is at least as big as $A$", and conversely.
+
+### Lemma 12 — Injections and surjections
+
+Given non-empty sets $A$ and $B$, there is an injection $f:A\to B$ if and only if there is a surjection $g:B\to A$.
+
+**Proof.** Suppose $f:A\to B$ is injective. Fix $a_0\in A$. Define $g:B\to A$ by
+$$b\longmapsto\begin{cases}\text{the unique }a\in A\text{ with }f(a)=b,&\text{if it exists},\\a_0&\text{otherwise.}\end{cases}$$
+Then $g$ is surjective.
+
+Conversely, suppose $g:B\to A$ is surjective. Let $f:A\to B$ send $a\mapsto$ some $b\in B$ with $g(b)=a$. Then $f$ is injective.
+
+> [!note] Explanation
+> This is [[Numbers and Sets - Chapter 3 Sets, Functions and Relations#Theorem — Left and right inverses|left and right inverses]] again: the $g$ built from $f$ satisfies $g\circ f=\mathrm{id}_A$, and the $f$ built from $g$ satisfies $g\circ f=\mathrm{id}_A$. In both directions $f$ is injective and $g$ is surjective.
+
+We also need that if "$A$ is at most as big as $B$" and "$B$ is at most as big as $A$", then "$A$ and $B$ have the same size".
+
+### Theorem 13 — Schröder–Bernstein theorem
+
+If $f:A\to B$ and $g:B\to A$ are injections, then there is a bijection $h:A\to B$.
+
+**Proof.** For $a\in A$, write $g^{-1}(a)$ for the $b\in B$ (if it exists) such that $g(b)=a$. Similarly, for $b\in B$, write $f^{-1}(b)$ for the $a\in A$ (if it exists) such that $f(a)=b$. We call
+$$g^{-1}(a),\quad f^{-1}(g^{-1}(a)),\quad g^{-1}(f^{-1}(g^{-1}(a))),\quad\dots$$
+the **ancestor sequence** of $a\in A$ (it might terminate). Similarly, define the ancestor sequence of $b\in B$.
+
+```tikz
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}[>=latex]
+  \draw[blue] (0,0) ellipse (0.8 and 1.3); \draw[blue] (4.4,0) ellipse (0.8 and 1.3);
+  \node[blue] at (0,-1.6) {$A$}; \node[blue] at (4.4,-1.6) {$B$};
+  \fill[red] (0.1,-0.6) circle (1.4pt) node[below left] {\small$a$};
+  \fill[red] (4.2,-0.2) circle (1.4pt) node[right] {\small$g^{-1}(a)$};
+  \fill[red] (0.2,0.4) circle (1.4pt) node[left] {\small$f^{-1}(g^{-1}(a))$};
+  \fill[red] (4.3,0.7) circle (1.4pt) node[right] {\small$g^{-1}(f^{-1}(g^{-1}(a)))$};
+  \draw[->,gray] (4.2,-0.2) -- (0.18,-0.58) node[pos=0.5,below] {\scriptsize$g$};
+  \draw[->,gray] (0.2,0.4) -- (4.12,-0.18) node[pos=0.55,above] {\scriptsize$f$};
+  \draw[->,gray] (4.3,0.7) -- (0.28,0.42) node[pos=0.5,above] {\scriptsize$g$};
+\end{tikzpicture}
+\end{document}
+```
+*Tracing back the ancestors of $a$: alternately undo $g$ and $f$, as long as a preimage exists.*
+
+Let
+- $A_0=\{a\in A:\text{the ancestor sequence of }a\text{ stops at an even time, i.e. the last point is in }A\}$;
+- $A_1=\{a\in A:\text{the ancestor sequence of }a\text{ stops at an odd time, i.e. the last point is in }B\}$;
+- $A_\infty=\{a\in A:\text{the ancestor sequence of }a\text{ does not stop}\}$.
+
+Similarly, define $B_0$, $B_1$, $B_\infty$.
+
+```tikz
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}[>=latex]
+  \draw[blue] (0,0) ellipse (0.9 and 1.4); \draw[blue] (4,0) ellipse (0.9 and 1.4);
+  \draw[blue] (-0.82,0.55) -- (0.82,0.55); \draw[blue] (-0.82,-0.55) -- (0.82,-0.55);
+  \draw[blue] (3.18,0.55) -- (4.82,0.55); \draw[blue] (3.18,-0.55) -- (4.82,-0.55);
+  \node at (0,0.95) {$A_0$}; \node at (0,0) {$A_1$}; \node at (0,-0.95) {$A_\infty$};
+  \node at (4,0.95) {$B_0$}; \node at (4,0) {$B_1$}; \node at (4,-0.95) {$B_\infty$};
+  \draw[red,->] (0.45,0.95) -- node[pos=0.25,above] {\small$f$} (3.6,0.05);
+  \draw[red,->] (3.55,0.95) -- node[pos=0.25,above] {\small$g$} (0.4,0.05);
+  \draw[red,<->] (0.55,-0.95) -- node[below] {\small$f,\ g$} (3.45,-0.95);
+\end{tikzpicture}
+\end{document}
+```
+*The pieces are matched up: $f$ takes $A_0$ onto $B_1$, $g$ takes $B_0$ onto $A_1$, and $f$ (or $g$) matches $A_\infty$ with $B_\infty$.*
+
+Note that $f$ bijects $A_0$ with $B_1$ (observing that every $b\in B_1$ has at least one ancestor, so it is equal to $f(a)$ for some $a\in A_0$), and similarly $g$ bijects $B_0$ with $A_1$, and $f$ (or $g$) bijects $A_\infty$ with $B_\infty$. Then the function
+$$h:A\to B,\qquad a\longmapsto\begin{cases}f(a)&\text{if }a\in A_0,\\g^{-1}(a)&\text{if }a\in A_1,\\f(a)&\text{if }a\in A_\infty\end{cases}$$
+is a bijection.
+
+> [!note] Explanation
+> The ancestor sequence of $f(a)$ is $a$ followed by the ancestors of $a$. So it stops at the same last point and has one more step: $f$ sends $A_0\to B_1$ and $A_\infty\to B_\infty$. Conversely, every $b$ in $B_1$ or $B_\infty$ has a first ancestor $f^{-1}(b)$, which lies in $A_0$ or $A_\infty$. So $f$ is onto these pieces, and it is injective anyway. For $a\in A_1$, the sequence is at least one step long, so $g^{-1}(a)$ exists and lies in $B_0$, and $g$ undoes it. The three pieces of $A$ and of $B$ partition the sets, so $h$ is a bijection.
+
+**Example.** Is there a bijection from $[0,1]$ to $[0,1]\cup[2,3]$? We have an injection
+$$f:[0,1]\to[0,1]\cup[2,3],\qquad x\mapsto x,$$
+and an injection
+$$g:[0,1]\cup[2,3]\to[0,1],\qquad x\mapsto\frac x3,$$
+so by Schröder–Bernstein there is a bijection between $[0,1]$ and $[0,1]\cup[2,3]$.
+
+**Remarks.**
+1. It would be nice to be able to say that for any two sets $A$ and $B$, either $A$ injects into $B$ or $B$ injects into $A$. This is true but harder to prove (see Part II).
+2. **Continuum hypothesis:** any subset of $\mathbb R$ is either finite, countably infinite, or in bijection with $\mathbb R$, i.e. there does not exist a set whose size lies strictly between $\mathbb N$ and $\mathbb R$.

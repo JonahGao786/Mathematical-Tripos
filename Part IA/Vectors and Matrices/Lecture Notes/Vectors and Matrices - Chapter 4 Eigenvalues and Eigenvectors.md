@@ -6,14 +6,14 @@ chapter: 4
 source_file: Ch.4 Eigenvalues and Eigenvectors.pdf
 drive_file_id: 1u6v1qK4liyDt8u40qnzJ_DjJnNAgfXE6
 source_url: https://drive.google.com/file/d/1u6v1qK4liyDt8u40qnzJ_DjJnNAgfXE6/view
-source_pages: 26
+source_pages: 32
 tags: [lecture, vectors-and-matrices]
 ---
 
 # Vectors and Matrices — Chapter 4: Eigenvalues and Eigenvectors
 
 > [!abstract] Overview
-> An eigenvector of $T$ is a non-zero vector that $T$ only rescales. For a matrix $A$, the eigenvalues are the roots of the characteristic polynomial $\chi_A(t)=\det(A-tI)$; their sum is $\operatorname{tr}A$ and their product is $\det A$, and for real $A$ the non-real ones come in conjugate pairs. Triangular and diagonal matrices show their eigenvalues on the diagonal. Then change of basis: a map with matrix $A$ in one basis has matrix $P^{-1}AP$ in another, which leads to similar matrices. Then eigenspaces $E_\lambda$, algebraic and geometric multiplicities $M_\lambda\ge m_\lambda$, and the independence of eigenvectors for distinct eigenvalues. Then diagonalisation: $A$ is diagonalisable iff $\chi_A$ splits and $m_\lambda=M_\lambda$ for every eigenvalue, how to build $P$, and powers $A^k=PD^kP^{-1}$. When there are too few eigenvectors, the Jordan canonical form uses Jordan blocks and chains of generalised eigenvectors. Finally, Hermitian matrices have real eigenvalues and, by the spectral theorem, an orthonormal basis of eigenvectors (built with Gram–Schmidt); applied to quadratic forms this gives principal axes, in which $q(\mathbf x)=\sum\lambda_jy_j^2$.
+> An eigenvector of $T$ is a non-zero vector that $T$ only rescales. For a matrix $A$, the eigenvalues are the roots of the characteristic polynomial $\chi_A(t)=\det(A-tI)$; their sum is $\operatorname{tr}A$ and their product is $\det A$, and for real $A$ the non-real ones come in conjugate pairs. Triangular and diagonal matrices show their eigenvalues on the diagonal. Then change of basis: a map with matrix $A$ in one basis has matrix $P^{-1}AP$ in another, which leads to similar matrices. Then eigenspaces $E_\lambda$, algebraic and geometric multiplicities $M_\lambda\ge m_\lambda$, and the independence of eigenvectors for distinct eigenvalues. Then diagonalisation: $A$ is diagonalisable iff $\chi_A$ splits and $m_\lambda=M_\lambda$ for every eigenvalue, how to build $P$, and powers $A^k=PD^kP^{-1}$. When there are too few eigenvectors, the Jordan canonical form uses Jordan blocks and chains of generalised eigenvectors. Finally, Hermitian matrices have real eigenvalues and, by the spectral theorem, an orthonormal basis of eigenvectors (built with Gram–Schmidt); applied to quadratic forms this gives principal axes, in which $q(\mathbf x)=\sum\lambda_jy_j^2$. Last: the Cayley–Hamilton theorem, change of basis for maps $V\to W$ ($A'=Q^{-1}AP$), and the classification of quadrics and conics.
 > Prerequisite: [[Vectors and Matrices - Chapter 3 Matrices]] (determinants, trace, kernels).
 
 ## Results index
@@ -50,6 +50,10 @@ tags: [lecture, vectors-and-matrices]
 | [[#Definition — Quadratic form]] | $q(\mathbf x)=\mathbf x^{\mathsf T}A\mathbf x$, $A$ real symmetric | 24 |
 | [[#Principal axes]] | $q=\sum\lambda_jy_j^2$ in eigenvector coordinates; definiteness by eigenvalue signs | 24 |
 | [[#Examples in 2D and 3D]] | ellipse, hyperbola; ellipsoid; hyperboloids and double cone | 25–26 |
+| [[#Theorem — Cayley–Hamilton]] | $\chi_A(A)=0$; proved for $2\times2$ and diagonalisable $A$ | 27–28 |
+| [[#Proposition — General change of basis formula]] | $[T]_{\mathcal Q\leftarrow\mathcal P}=Q^{-1}[T]_{\mathcal F\leftarrow\mathcal E}P$; example | 28–30 |
+| [[#Definition — Quadric]] | $\mathbf x^{\mathsf T}A\mathbf x+\mathbf b^{\mathsf T}\mathbf x+c=0$; shift to $F(\mathbf y)=k$ | 30 |
+| [[#Classification of conics]] | rank 2: ellipse, point, empty, hyperbolas, crossing lines; rank 1: parabola, parallel / repeated lines, empty | 30–32 |
 
 ## 4.1 Eigenvalues and the characteristic polynomial
 
@@ -561,3 +565,163 @@ so $q(\mathbf x)=-y_1^2-y_2^2+2y_3^2$.
 
 > [!note] Explanation
 > $\mathbf u_1,\mathbf u_2$ span the $(-1)$-eigenspace (the plane $x_1+x_2+x_3=0$) and were chosen orthonormal inside it, as Gram–Schmidt allows. For $q=1$: $2y_3^2=1+y_1^2+y_2^2\ge1$, so $|y_3|\ge\frac1{\sqrt2}$ and the surface has two separate pieces. For $q=-1$: $y_1^2+y_2^2=1+2y_3^2$, a circle for every $y_3$, which forms one connected tube.
+
+## 4.8 The Cayley–Hamilton theorem
+
+### Theorem — Cayley–Hamilton
+
+Let $A\in\mathbb F^{n\times n}$ with
+$$\chi_A(t)=\det(A-tI)=\sum_{j=0}^nc_jt^j.$$
+Then $A$ satisfies its own characteristic polynomial:
+$$\chi_A(A)=c_0I+c_1A+\dots+c_nA^n=0.$$
+
+**Proof (two cases).**
+
+*Case $2\times2$.* For $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$,
+$$\chi_A(t)=\det\begin{pmatrix}a-t&b\\c&d-t\end{pmatrix}=t^2-\underbrace{(a+d)}_{\operatorname{tr}A}t+\underbrace{(ad-bc)}_{\det A},$$
+and
+$$\chi_A(A)=A^2-(a+d)A+(ad-bc)I=0.$$
+
+*Case diagonalisable.* Write $A=PDP^{-1}$ with $D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$. For each integer $r\ge1$, $A^r=(PDP^{-1})^r=PD^rP^{-1}$, so
+$$\chi_A(A)=\sum_{r=0}^nc_rA^r=\sum_{r=0}^nc_rPD^rP^{-1}=P\Big(\underbrace{\sum_{r=0}^nc_rD^r}_{\chi_A(D)}\Big)P^{-1}\ \Rightarrow\ \chi_A(A)=P\,\chi_A(D)\,P^{-1}.$$
+Since $D$ is diagonal, $\chi_A(D)=\operatorname{diag}\big(\chi_A(\lambda_1),\dots,\chi_A(\lambda_n)\big)$. Since $\lambda_1,\dots,\lambda_n$ are roots of $\chi_A(t)$, $\chi_A(\lambda_1)=\dots=\chi_A(\lambda_n)=0$. So $\chi_A(D)=0$, and hence $\chi_A(A)=0$.
+
+> [!note] Explanation
+> The $2\times2$ case can be checked directly: $A^2=\begin{pmatrix}a^2+bc&b(a+d)\\c(a+d)&d^2+bc\end{pmatrix}$, and subtracting $(a+d)A$ leaves $\begin{pmatrix}bc-ad&0\\0&bc-ad\end{pmatrix}=-(ad-bc)I$. The lecture proves only these two cases; the theorem holds for every square matrix.
+
+## 4.9 Changing basis in general
+
+Let $T:V\to W$ be a linear map between vector spaces, with $\dim V=n$ and $\dim W=m$.
+
+|  | Original bases | New bases |
+| --- | --- | --- |
+| $V$ | $\mathcal E=\{\mathbf e_1,\dots,\mathbf e_n\}$ | $\mathcal P=\{\mathbf p_1,\dots,\mathbf p_n\}$ |
+| $W$ | $\mathcal F=\{\mathbf f_1,\dots,\mathbf f_m\}$ | $\mathcal Q=\{\mathbf q_1,\dots,\mathbf q_m\}$ |
+
+Change bases from $\mathcal E$ to $\mathcal P$ and from $\mathcal F$ to $\mathcal Q$:
+$$\mathbf p_j=\sum_{i=1}^nP_{ij}\mathbf e_i,\qquad\mathbf q_b=\sum_{a=1}^mQ_{ab}\mathbf f_a,\qquad P=\big(\cdots\ \mathbf p_j\ \cdots\big),\quad Q=\big(\cdots\ \mathbf q_b\ \cdots\big).$$
+For $\mathbf x\in V$ and $\mathbf y\in W$,
+$$[\mathbf x]_{\mathcal E}=P[\mathbf x]_{\mathcal P},\qquad[\mathbf y]_{\mathcal F}=Q[\mathbf y]_{\mathcal Q},$$
+i.e. in coordinates $x_i=P_{ij}x'_j$ and $y_a=Q_{ab}y'_b$ (summing over repeated indices).
+
+### Proposition — General change of basis formula
+
+For a linear map $T:V\to W$, with $P$ and $Q$ constructed as above, if $A=[T]_{\mathcal F\leftarrow\mathcal E}$ and $A'=[T]_{\mathcal Q\leftarrow\mathcal P}$, then
+$$A'=Q^{-1}AP.$$
+
+**Proof.** For $\mathbf x\in V$, follow the square
+
+```tikz
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}[>=latex]
+  \node (a) at (0,1.8) {$[x]_{P}$}; \node (b) at (4,1.8) {$[T(x)]_{Q}$};
+  \node (c) at (0,0) {$[x]_{E}$}; \node (d) at (4,0) {$[T(x)]_{F}$};
+  \draw[->] (a) -- node[above] {\small $A'$ (new bases)} (b);
+  \draw[->] (a) -- node[left] {\small $P$ (converts input)} (c);
+  \draw[->] (c) -- node[below] {\small $A$ (original bases)} (d);
+  \draw[->] (d) -- node[right] {\small $Q^{-1}$ (converts output)} (b);
+\end{tikzpicture}
+\end{document}
+```
+*Going across the top in new coordinates equals going down, across in original coordinates, and back up.*
+
+$$[T(\mathbf x)]_{\mathcal Q}=Q^{-1}[T(\mathbf x)]_{\mathcal F}=Q^{-1}A[\mathbf x]_{\mathcal E}=Q^{-1}AP[\mathbf x]_{\mathcal P}.$$
+
+**Example.** $\dim V=2$, $\dim W=3$, $\mathcal E=\{\mathbf e_1,\mathbf e_2\}$, $\mathcal F=\{\mathbf f_1,\mathbf f_2,\mathbf f_3\}$, $\mathcal P=\{\mathbf p_1,\mathbf p_2\}$, $\mathcal Q=\{\mathbf q_1,\mathbf q_2,\mathbf q_3\}$. Let $T:V\to W$ with
+$$T(\mathbf e_1)=\mathbf f_1+2\mathbf f_2-\mathbf f_3,\qquad T(\mathbf e_2)=-\mathbf f_1+2\mathbf f_2+\mathbf f_3,\qquad A=\begin{pmatrix}1&-1\\2&2\\-1&1\end{pmatrix}.$$
+Take $\mathbf p_1=\mathbf e_1-\mathbf e_2$, $\mathbf p_2=\mathbf e_1+\mathbf e_2$, and $\mathbf q_1=\mathbf f_1-\mathbf f_3$, $\mathbf q_2=\mathbf f_2$, $\mathbf q_3=\mathbf f_1+\mathbf f_3$. Then
+$$P=\begin{pmatrix}1&1\\-1&1\end{pmatrix},\qquad Q=\begin{pmatrix}1&0&1\\0&1&0\\-1&0&1\end{pmatrix}\ \Rightarrow\ Q^{-1}=\begin{pmatrix}\frac12&0&-\frac12\\0&1&0\\\frac12&0&\frac12\end{pmatrix},$$
+$$AP=\begin{pmatrix}2&0\\0&4\\-2&0\end{pmatrix},\qquad A'=Q^{-1}AP=\begin{pmatrix}2&0\\0&4\\0&0\end{pmatrix}.$$
+So $T(\mathbf p_1)=2\mathbf q_1$ and $T(\mathbf p_2)=4\mathbf q_2$.
+
+> [!note] Explanation
+> This generalises the [[#Definition — Change of basis matrix|square case]] $B=P^{-1}AP$, where $V=W$ and the same change of basis is used on both sides ($Q=P$). Here the input and output spaces get their own changes of basis.
+
+## 4.10 Quadrics and conics
+
+### Definition — Quadric
+
+A **quadric** in $\mathbb R^n$ is the set of points satisfying
+$$Q(\mathbf x)=\mathbf x^{\mathsf T}A\mathbf x+\mathbf b^{\mathsf T}\mathbf x+c=0,$$
+where $A$ is a real (symmetric) $n\times n$ matrix, $\mathbf b\in\mathbb R^n$ and $c\in\mathbb R$. In coordinates,
+$$Q(\mathbf x)=\sum_{i,j}A_{ij}x_ix_j+\sum_ib_ix_i+c=0.$$
+If $A$ is invertible, set $\mathbf y:=\mathbf x+\frac12A^{-1}\mathbf b$, and write $F(\mathbf y)=\mathbf y^{\mathsf T}A\mathbf y$ (a [[#Definition — Quadratic form|quadratic form]]). Then
+$$Q(\mathbf x)=0\iff F(\mathbf y)=k,\qquad k=\tfrac14\mathbf b^{\mathsf T}A^{-1}\mathbf b-c.$$
+
+> [!note] Explanation
+> Expanding with $A$ symmetric: $\mathbf y^{\mathsf T}A\mathbf y=\mathbf x^{\mathsf T}A\mathbf x+\mathbf b^{\mathsf T}\mathbf x+\frac14\mathbf b^{\mathsf T}A^{-1}\mathbf b$, which is $Q(\mathbf x)-c+\frac14\mathbf b^{\mathsf T}A^{-1}\mathbf b$. Shifting the origin like this "completes the square" and removes the linear term.
+
+### Classification of conics
+
+A quadric in $\mathbb R^2$ is called a **conic**:
+$$Q(x,y)=A_{11}x^2+2A_{12}xy+A_{22}y^2+b_1x+b_2y+c=0,\qquad A=\begin{pmatrix}A_{11}&A_{12}\\A_{21}&A_{22}\end{pmatrix}.$$
+In principal-axis coordinates $(u,v)$ the quadratic part becomes $\lambda_1u^2+\lambda_2v^2$.
+
+**$\operatorname{rank}A=2$** ($\det A\ne0$). The equation reduces to $\lambda_1u^2+\lambda_2v^2=k$.
+
+| | $k>0$ | $k=0$ | $k<0$ |
+| --- | --- | --- | --- |
+| $\lambda_1,\lambda_2>0$ | ellipse | one point | empty set |
+| $\lambda_1>0>\lambda_2$ | hyperbola along $u$ | two intersecting lines | hyperbola along $v$ |
+
+```tikz
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}[>=latex,scale=0.55]
+  \foreach \c/\t in {0/{$k>0$},4.5/{$k=0$},9/{$k<0$}} {
+    \node at (\c,4.4) {\small \t};
+    \draw[->] (\c-1.6,2.2) -- (\c+1.6,2.2); \draw[->] (\c,1.0) -- (\c,3.5);
+    \draw[->] (\c-1.6,-1.4) -- (\c+1.6,-1.4); \draw[->] (\c,-2.7) -- (\c,-0.1);
+  }
+  \node[left] at (-2,2.2) {\small $\lambda_1,\lambda_2>0$};
+  \node[left] at (-2,-1.4) {\small $\lambda_1>0>\lambda_2$};
+  \draw[blue,thick] (0,2.2) ellipse (1.0 and 0.6);
+  \fill[blue] (4.5,2.2) circle (3pt);
+  \node[red] at (9,1.3) {\scriptsize empty};
+  \draw[blue,thick,domain=-1:1,samples=30] plot ({0.55*cosh(\x)},{-1.4+0.6*sinh(\x)});
+  \draw[blue,thick,domain=-1:1,samples=30] plot ({-0.55*cosh(\x)},{-1.4+0.6*sinh(\x)});
+  \draw[blue,thick] (3.4,-2.5) -- (5.6,-0.3); \draw[blue,thick] (3.4,-0.3) -- (5.6,-2.5);
+  \draw[blue,thick,domain=-1.1:1.1,samples=30] plot ({9+0.6*sinh(\x)},{-1.4+0.55*cosh(\x)});
+  \draw[blue,thick,domain=-1.1:1.1,samples=30] plot ({9+0.6*sinh(\x)},{-1.4-0.55*cosh(\x)});
+\end{tikzpicture}
+\end{document}
+```
+*The six rank-2 cases of $\lambda_1u^2+\lambda_2v^2=k$, with $u$ horizontal and $v$ vertical.*
+
+**$\operatorname{rank}A=1$** (one eigenvalue is zero). The equation becomes
+$$\lambda u^2+d_1u+d_2v+c=0.$$
+With $u'=u+\frac{d_1}{2\lambda}$ and $c'=c-\frac{d_1^2}{4\lambda}$, this is
+$$\lambda u'^2+d_2v+c'=0.$$
+- If $d_2\ne0$, put $v'=v+\frac{c'}{d_2}$: then $\lambda u'^2+d_2v'=0$, a **parabola** (e.g. $(x-1)^2=y$).
+- If $d_2=0$ (taking $\lambda>0$): $c'<0$ gives **two parallel lines** (e.g. $x^2-1=0$); $c'=0$ a **repeated line** ($x^2=0$); $c'>0$ the **empty set** ($x^2+1=0$).
+
+```tikz
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}[>=latex,scale=0.6]
+  \draw[->] (-0.3,0) -- (2.6,0); \draw[->] (0,-0.3) -- (0,2.4);
+  \draw[blue,thick,domain=-0.4:2.4,samples=30] plot (\x,{(\x-1)^2});
+  \node at (1.1,-0.8) {\small parabola};
+  \begin{scope}[xshift=5cm]
+  \draw[->] (-1.6,1) -- (1.6,1); \draw[->] (0,-0.3) -- (0,2.4);
+  \draw[blue,thick] (-1,-0.3) -- (-1,2.3); \draw[blue,thick] (1,-0.3) -- (1,2.3);
+  \node at (0,-0.8) {\small two parallel lines};
+  \end{scope}
+  \begin{scope}[xshift=9.5cm]
+  \draw[->] (-1.6,1) -- (1.6,1); \draw[->] (0,-0.3) -- (0,2.4);
+  \draw[blue,very thick] (0,-0.3) -- (0,2.3);
+  \node at (0,-0.8) {\small repeated line};
+  \end{scope}
+  \begin{scope}[xshift=14cm]
+  \draw[->] (-1.6,1) -- (1.6,1); \draw[->] (0,-0.3) -- (0,2.4);
+  \node[red] at (0.8,1.6) {\scriptsize empty};
+  \node at (0,-0.8) {\small empty set};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
+```
+*Rank-one conics: $(x-1)^2=y$, $x^2-1=0$, $x^2=0$ and $x^2+1=0$.*
+
+> [!note] Explanation
+> Completing the square in $u$: $\lambda u^2+d_1u=\lambda\big(u+\frac{d_1}{2\lambda}\big)^2-\frac{d_1^2}{4\lambda}$. In the case $d_2=0$, the equation is $u'^2=-c'/\lambda$, which has two, one or no solutions $u'$ according to the sign of $-c'/\lambda$. Each solution is a whole line $u'=\text{const}$, since $v$ is free.
