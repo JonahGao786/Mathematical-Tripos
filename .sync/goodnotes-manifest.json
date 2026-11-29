@@ -3626,14 +3626,17 @@
         "p.22: 'n distinct symmetries' read as eigenvalues; c_1 v_1^dagger v_1 written with general index k.",
         "p.25: q = (alpha+beta)^2 y1^2 + ... read as (alpha+beta) y1^2 (consistent with the examples).",
         "p.26 Example 4.7.3: 'lambda1, lambda2, lambda3 = 0' read as > 0 (semi-axes 1/sqrt(lambda_i)).",
-        "Example 4.7.4 eigenvectors and the 2D examples checked numerically; 3D ellipsoid sketch not redrawn."
+        "Example 4.7.4 eigenvectors and the 2D examples checked numerically; 3D ellipsoid sketch not redrawn.",
+        "p.27: chi_A(t) = sum g t^i read as sum c_j t^j; p.28: chi_A(D) = diag(chi_A A_1, ...) read as diag(chi_A(lambda_1), ...).",
+        "p.31: c' = c - d1^2/(9 lambda) read as d1^2/(4 lambda) (completing the square); rank-1 case d2 = 0 taken with lambda > 0.",
+        "p.29 example checked numerically (Q^{-1}AP)."
       ],
       "unresolved_todos": [],
-      "diagram_note": "TikZ: ellipse and hyperbola against principal axes (p.25).",
-      "observed_source_modified_timestamp": "2026-11-26T12:55:44.808Z",
-      "processed_source_modified_timestamp": "2026-11-26T12:55:44.808Z",
-      "total_page_count": 26,
-      "visually_inspected_pages": "pp.21-26 (2026-11-26; p.21 extended); pp.1-20 matched baseline hashes",
+      "diagram_note": "TikZ: ellipse/hyperbola (p.25); change-of-basis square (p.29); rank-2 conic table (p.31); rank-1 conics (pp.31-32).",
+      "observed_source_modified_timestamp": "2026-11-29T11:29:02.459Z",
+      "processed_source_modified_timestamp": "2026-11-29T11:29:02.459Z",
+      "total_page_count": 32,
+      "visually_inspected_pages": "pp.27-32 (2026-11-29); pp.1-26 matched baseline hashes",
       "page_hashes": [
         "ff554edab589601a361a",
         "f738cce5a36585915a88",
@@ -3660,11 +3663,17 @@
         "ada1c88b58fd6f09e480",
         "23c96a376d9cd800d257",
         "e588cc0a0abab69c0c24",
-        "ccc3299dc0da0cbdaff8"
+        "ccc3299dc0da0cbdaff8",
+        "732bb17f36255392a624",
+        "d1417915a7d2497f2f2c",
+        "abf2d70a57d386bcf8f0",
+        "e43ecdd236f1b989389d",
+        "8e9ddf6c9ff48eee1165",
+        "b2ba79315ca1ed328a8f"
       ],
-      "source_sha256": "b56b0982522b041117f00abc7f476491559835e79af9e50b7f0fe37b0fc17040",
-      "source_size_bytes": 4962542,
-      "last_successful_processing_at": "2026-11-26",
+      "source_sha256": "675ca278a25a66051154966d280b2f49e883ba6c875594357cafebb9959246fb",
+      "source_size_bytes": 5942931,
+      "last_successful_processing_at": "2026-11-29",
       "status": "processed"
     },
     "1BP8s-umleZR5F0W7zdTZInHoTPxS-Vfh": {
@@ -3684,10 +3693,12 @@
         "p.4 Thm 7: degree written d and alpha in source; d used throughout.",
         "Diagonal enumeration of N x N redrawn (p.3).",
         "p.5: '(0,1) is countable' read as uncountable.",
-        "p.6 Thm 10 Proof 2 and p.7 Remark ii, Example Proof 2: missing steps (contradiction with Thm 8; surjection V -> P(V); injection via left endpoints) given in callouts."
+        "p.6 Thm 10 Proof 2 and p.7 Remark ii, Example Proof 2: missing steps (contradiction with Thm 8; surjection V -> P(V); injection via left endpoints) given in callouts.",
+        "p.9 Thm 13: statement says bijection h: B -> A, proof builds h: A -> B; stated as h: A -> B.",
+        "p.9: 'for b in A, write f^{-1}(b)' read as b in B."
       ],
       "unresolved_todos": [],
-      "diagram_note": "TikZ: zig-zag listing of Z (p.1); diagonal listing of N x N (p.3).",
+      "diagram_note": "TikZ: zig-zag listing of Z (p.1); diagonal listing of N x N (p.3); ancestor sequence and the A_0/A_1/A_inf matching (pp.9-10).",
       "page_hashes": [
         "c6ccbd6c7dc4fb6567b8",
         "8f16b4fa6f2e7df4ea12",
@@ -3695,15 +3706,19 @@
         "3f77d1fcd5299951869c",
         "6109fd1eaf947d950882",
         "f2a85b0f7068f1969538",
-        "d4823d2e89258d110298"
+        "d4823d2e89258d110298",
+        "1295d431e2ac8fe83236",
+        "0c6f6fa3e077124c1569",
+        "f2197e7ac02851d61a97",
+        "3da2a86d34c64ea1af56"
       ],
-      "observed_source_modified_timestamp": "2026-11-26T12:55:15.511Z",
-      "processed_source_modified_timestamp": "2026-11-26T12:55:15.511Z",
-      "total_page_count": 7,
-      "visually_inspected_pages": "pp.5-7 (2026-11-26); pp.1-4 matched baseline hashes",
-      "source_sha256": "fba468c6356d4cc855a8a3d72eb1c3f26071aa11cbf97d94e327c41a09e52d78",
-      "source_size_bytes": 1970741,
-      "last_successful_processing_at": "2026-11-26",
+      "observed_source_modified_timestamp": "2026-11-28T15:45:32.251Z",
+      "processed_source_modified_timestamp": "2026-11-28T15:45:32.251Z",
+      "total_page_count": 11,
+      "visually_inspected_pages": "pp.8-11 (2026-11-29); pp.1-7 matched baseline hashes",
+      "source_sha256": "603b987d43751554e44379c856eabb686538f473878df6ff972c3fd169d15007",
+      "source_size_bytes": 2866554,
+      "last_successful_processing_at": "2026-11-29",
       "status": "processed"
     },
     "1XxBpA9U3bz8YfjiNl7RA1eBM7EG7LTjG": {
@@ -3830,17 +3845,17 @@
   "attachment_policy": "Commit Markdown notes and required sync metadata only. Embed TikZ source as text in the notes; PDF/image rendering, compiled diagrams and preview assets remain outside the repository. Drive links supplement the actual drawings.",
   "transcription_policy": "Produce clean mathematical notes. Correct obvious typos, variable-name inconsistencies, missing brackets or exponents, and harmless shorthand when the intended meaning is clear from the visually inspected source and mathematical context. Make routine algebra or immediate implicit steps explicit where helpful. Reserve TODOs for substantive mathematical errors, essential logical gaps, genuinely unresolved meaning, or truly unfinished work. Do not invent a new proof or solve an unfinished problem. Keep source traceability and record normalization summaries in the manifest rather than cluttering notes with minor correction flags.",
   "last_run": {
-    "date": "2026-11-27",
-    "completed_at": "2026-11-27T16:00:00Z",
+    "date": "2026-11-29",
+    "completed_at": "2026-11-29T14:00:00Z",
     "scope": "Normal sync; Example sheets skipped by default.",
-    "new_source_count": 1,
+    "new_source_count": 0,
     "modified_source_count": 2,
-    "processed_source_count": 3,
+    "processed_source_count": 2,
     "pending_source_count": 0,
-    "reading_method": "Drive connector (no service-account key in container): changed-file search since the last run; downloads matched Drive sizes. New Groups Ch.9 viewed in full; pagediff.py selected Groups Ch.8 pp.9-12 and DE Ch.6 pp.10-14.",
+    "reading_method": "Drive connector (no service-account key in container): changed-file search since the last run; downloads matched Drive sizes. pagediff.py selected V&M Ch.4 pp.27-32 and N&S Ch.4 pp.8-11.",
     "visually_inspected_page_count": 10,
     "pending": [],
-    "commit_message": "notes: process Goodnotes files from 2026-11-27"
+    "commit_message": "notes: process Goodnotes files from 2026-11-29"
   },
   "diagram_policy": "Use actual TikZ drawings in fenced tikz Markdown blocks for the user’s installed Obsidian TikZJax plugin. Preserve source layout, connected paths, geometry, labels, directions and colours; do not substitute MathJax arrow arrays or automatic Mermaid layouts for mathematical drawings. Compile and visually check temporary output where supported. Commit no binary attachments; preserve incomplete work and record genuine unresolved content.",
   "inventory_file_count": 10,
