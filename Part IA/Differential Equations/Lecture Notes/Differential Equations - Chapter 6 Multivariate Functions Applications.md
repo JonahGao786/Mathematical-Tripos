@@ -386,7 +386,7 @@ where $C$ is a complex constant and c.c. denotes the complex conjugate of the fi
   }
   \draw[blue,thick,domain=0:4.6*pi,samples=200,->] plot ({0.08*exp(0.2*\x)*cos(\x r)},{0.08*exp(0.2*\x)*sin(\x r)});
   \begin{scope}[xshift=4.2cm]
-  \draw[blue,thick,domain=4.6*pi:0,samples=200,->] plot ({0.08*exp(0.2*\x)*cos(\x r)},{0.08*exp(0.2*\x)*sin(\x r)});
+  \draw[blue,thick,domain=0:4.6*pi,samples=200,->] plot ({0.08*exp(0.2*(4.6*pi-\x))*cos(\x r)},{0.08*exp(0.2*(4.6*pi-\x))*sin(\x r)});
   \end{scope}
   \begin{scope}[xshift=8.4cm]
   \draw[blue,thick] (0,0) ellipse (0.5 and 0.8); \draw[blue,thick] (0,0) ellipse (1.0 and 1.4);
@@ -420,10 +420,10 @@ with $\xi,\eta$ small perturbations. Then
 $$\dot\xi=f(x_0+\xi,y_0+\eta)\approx\underbrace{f(x_0,y_0)}_{=0}+\xi\frac{\partial f}{\partial x}(x_0,y_0)+\eta\frac{\partial f}{\partial y}(x_0,y_0)+\cdots,$$
 and similarly $\dot\eta\approx\xi\frac{\partial g}{\partial x}(x_0,y_0)+\eta\frac{\partial g}{\partial y}(x_0,y_0)+\cdots$. So
 $$\begin{pmatrix}\dot\xi\\\dot\eta\end{pmatrix}=\underbrace{\begin{pmatrix}f_x&f_y\\g_x&g_y\end{pmatrix}}_{M\text{, evaluated at }(x_0,y_0)}\begin{pmatrix}\xi\\\eta\end{pmatrix}.$$
-This is a linear system of homogeneous ODEs, so the eigenvalues of $M$ determine the stability of the fixed points, as in [[#Classification of the fixed point|§4.2]].
+This is a linear system of homogeneous ODEs, so the eigenvalues of $M$ determine the stability of the fixed points, as in [[#Classification of the fixed point|§4.2]]. This is reliable when no eigenvalue has zero real part (saddles, nodes and spirals). If an eigenvalue has zero real part, as for a centre, the nonlinear terms can change the behaviour, and higher-order analysis is needed.
 
 > [!note] Explanation
-> This is the [[#Taylor series for multivariate functions|multivariate Taylor expansion]] of $f$ and $g$ to first order. The constant terms vanish because $(x_0,y_0)$ is a fixed point.
+> This is the [[#Taylor series for multivariate functions|multivariate Taylor expansion]] of $f$ and $g$ to first order. The constant terms vanish because $(x_0,y_0)$ is a fixed point. Why centres are delicate: $\dot x=-y+x(x^2+y^2)$, $\dot y=x+y(x^2+y^2)$ linearises at the origin to eigenvalues $\pm i$ (a centre), but in polar coordinates $\dot r=r^3>0$, so the origin is actually unstable.
 
 **Example (predator–prey model).** Prey $x(t)$, predators $y(t)$:
 $$\dot x=\alpha x-\beta x^2-\gamma xy,\qquad\dot y=\varepsilon xy-\delta y.$$
