@@ -3784,7 +3784,9 @@
         "p.6: 'all eigenvalues non-zero but mixed signs => saddle; any zero => higher terms' sharpened to: eigenvalues of both signs => saddle; zeros with the rest of one sign => higher terms (review fix).",
         "p.12: v1 = (4,2) read as (4,1) (correct eigenvector; p.13 uses (4,1)).",
         "Worked system example checked numerically (eigenvectors, u = (-4,-1)).",
-        "Saddle and unstable-node phase portraits redrawn as computed trajectories."
+        "Saddle and unstable-node phase portraits redrawn as computed trajectories.",
+        "Predator-prey fixed points, Jacobians and eigenvalues checked; phase portrait trajectories computed numerically (RK4).",
+        "Characteristics: general solution psi = F(x + ct) added in a callout."
       ],
       "unresolved_todos": [],
       "diagram_note": "TikZ: contours with ds (p.1); max/min/saddle contour panels with gradient arrows (pp.3-4; 3D surface sketches not redrawn); line x0 + s s-hat through contours (p.4).",
@@ -3802,15 +3804,21 @@
         "6e227cd7ff43832f1a15",
         "748a779cc2a12056de20",
         "080dc133a015b52c8f69",
-        "0cdb74edc62b06c4874f"
+        "304d441c422548bb1ce5",
+        "c008257a8b90737d87aa",
+        "2262498d27809f34b945",
+        "cac25c9a4a5e494e9516",
+        "bf05fa7aaa27d38e5a42",
+        "57943187b6aa3a2721dc",
+        "3938bbfe16449a2ae568"
       ],
-      "observed_source_modified_timestamp": "2026-11-27T11:59:16.573Z",
-      "processed_source_modified_timestamp": "2026-11-27T11:59:16.573Z",
-      "total_page_count": 14,
-      "visually_inspected_pages": "pp.10-14 (2026-11-27); pp.1-9 matched baseline hashes",
-      "source_sha256": "640b834fe86f3e68e37fc80c72024f72d9d203ff2ff8baba5ee231f6329119a9",
-      "source_size_bytes": 2844117,
-      "last_successful_processing_at": "2026-11-27",
+      "observed_source_modified_timestamp": "2026-11-30T16:18:35.823Z",
+      "processed_source_modified_timestamp": "2026-11-30T16:18:35.823Z",
+      "total_page_count": 20,
+      "visually_inspected_pages": "pp.14-20 (2026-11-30; p.14 re-rendered); pp.1-13 matched baseline hashes",
+      "source_sha256": "ec5defcd484a01730075174c74db822e059c410f567c901b9bd683504d09b6a7",
+      "source_size_bytes": 3883144,
+      "last_successful_processing_at": "2026-11-30",
       "status": "processed"
     },
     "1DI95lqKNiVZed3VucgyRB_uS7KzO0ANX": {
@@ -3825,37 +3833,42 @@
       "course": "Part IA Groups",
       "classification": "study_material",
       "normalizations": [
-        "Box example: the two sketches share face and vertex but use a short vs long edge; caption states this."
+        "Box example: the two sketches share face and vertex but use a short vs long edge; caption states this.",
+        "Unnumbered definitions kept as headings without numbers (source numbers Facts 9.3-9.5 only).",
+        "p.4 Note on reflections rephrased (source aside: \"need to break open tetrahedron & reassemble\")."
       ],
       "unresolved_todos": [],
-      "diagram_note": "TikZ: two flags on a box with edges of different lengths (p.1).",
+      "diagram_note": "TikZ: box flags (p.1); rotation of the tetrahedron about a vertex axis (p.4); four big diagonals of the cube (p.4).",
       "page_hashes": [
-        "13f82674891a485dc04d"
+        "0f323f7b1c1fd54224f7",
+        "b53221c15b8107f63186",
+        "beaf975ae1720e568029",
+        "6b31044081ac58733b5c"
       ],
-      "observed_source_modified_timestamp": "2026-11-27T14:01:43.750Z",
-      "processed_source_modified_timestamp": "2026-11-27T14:01:43.750Z",
-      "total_page_count": 1,
-      "visually_inspected_pages": "p.1 (all, 2026-11-27)",
-      "source_sha256": "9f75c4e354c5f2542a88fac4fc7b87f88593b2818ebec2711928e04efe370660",
-      "source_size_bytes": 177756,
-      "last_successful_processing_at": "2026-11-27",
+      "observed_source_modified_timestamp": "2026-11-30T17:09:21.408Z",
+      "processed_source_modified_timestamp": "2026-11-30T17:09:21.408Z",
+      "total_page_count": 4,
+      "visually_inspected_pages": "pp.1-4 (2026-11-30; p.1 extended, pp.2-4 new)",
+      "source_sha256": "33d06027cc49f4d66581e3e581c76ca889c43e41306ac212080eb49b6762b222",
+      "source_size_bytes": 960153,
+      "last_successful_processing_at": "2026-11-30",
       "status": "processed"
     }
   },
   "attachment_policy": "Commit Markdown notes and required sync metadata only. Embed TikZ source as text in the notes; PDF/image rendering, compiled diagrams and preview assets remain outside the repository. Drive links supplement the actual drawings.",
   "transcription_policy": "Produce clean mathematical notes. Correct obvious typos, variable-name inconsistencies, missing brackets or exponents, and harmless shorthand when the intended meaning is clear from the visually inspected source and mathematical context. Make routine algebra or immediate implicit steps explicit where helpful. Reserve TODOs for substantive mathematical errors, essential logical gaps, genuinely unresolved meaning, or truly unfinished work. Do not invent a new proof or solve an unfinished problem. Keep source traceability and record normalization summaries in the manifest rather than cluttering notes with minor correction flags.",
   "last_run": {
-    "date": "2026-11-29",
-    "completed_at": "2026-11-29T14:00:00Z",
+    "date": "2026-11-30",
+    "completed_at": "2026-11-30T19:00:00Z",
     "scope": "Normal sync; Example sheets skipped by default.",
     "new_source_count": 0,
     "modified_source_count": 2,
     "processed_source_count": 2,
     "pending_source_count": 0,
-    "reading_method": "Drive connector (no service-account key in container): changed-file search since the last run; downloads matched Drive sizes. pagediff.py selected V&M Ch.4 pp.27-32 and N&S Ch.4 pp.8-11.",
-    "visually_inspected_page_count": 10,
+    "reading_method": "Drive connector (no service-account key in container): changed-file search since the last run; downloads matched Drive sizes. pagediff.py selected Groups Ch.9 pp.1-4 and DE Ch.6 pp.14-20.",
+    "visually_inspected_page_count": 11,
     "pending": [],
-    "commit_message": "notes: process Goodnotes files from 2026-11-29"
+    "commit_message": "notes: process Goodnotes files from 2026-11-30"
   },
   "diagram_policy": "Use actual TikZ drawings in fenced tikz Markdown blocks for the user’s installed Obsidian TikZJax plugin. Preserve source layout, connected paths, geometry, labels, directions and colours; do not substitute MathJax arrow arrays or automatic Mermaid layouts for mathematical drawings. Compile and visually check temporary output where supported. Commit no binary attachments; preserve incomplete work and record genuine unresolved content.",
   "inventory_file_count": 10,
