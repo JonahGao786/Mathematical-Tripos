@@ -3878,7 +3878,8 @@
       "normalizations": [
         "p.2: the induction step holds for k >= 5, so the base cases are checked for k <= 5 (source: k <= 4); pi(32) = 11 <= 19.2 added.",
         "p.4: last inequality labelled 'monotonicity' holds for x sufficiently large; stated so.",
-        "Explanation callouts added for the prime-product bound, v_p(N) <= k-1 and the final rearrangement."
+        "Explanation callouts added for the prime-product bound, v_p(N) <= k-1 and the final rearrangement.",
+        "p.1: zeta series written for s in C; restricted to Re(s) > 1, with a note that elsewhere zeta is the analytic continuation (pole at s = 1)."
       ],
       "unresolved_todos": [],
       "diagram_note": "No diagrams.",

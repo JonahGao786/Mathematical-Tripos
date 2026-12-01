@@ -30,7 +30,8 @@ Throughout, $\log$ is the natural logarithm.
 ## The Riemann Hypothesis
 
 The Riemann Hypothesis is usually stated in terms of the zeros of the **Riemann zeta function**
-$$\zeta(s)=\sum_{n=1}^\infty\frac1{n^s},\qquad s\in\mathbb C.$$
+$$\zeta(s)=\sum_{n=1}^\infty\frac1{n^s},\qquad s\in\mathbb C,\ \operatorname{Re}(s)>1.$$
+The series converges only for $\operatorname{Re}(s)>1$ (at $s=1$ it is the divergent harmonic series). Elsewhere $\zeta$ denotes the analytic continuation of this function to $\mathbb C\setminus\{1\}$, with a pole at $s=1$; the zeros in the Riemann Hypothesis lie in the strip $0<\operatorname{Re}(s)<1$, outside the region where the series converges.
 It can also be phrased as a conjecture about the distribution of primes. Let
 $$\pi(X)=\#\{1\le n\le X:\ n\text{ is prime}\}.$$
 Then the Riemann Hypothesis is equivalent to
