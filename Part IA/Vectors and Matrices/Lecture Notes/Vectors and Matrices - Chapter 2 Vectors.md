@@ -7,6 +7,7 @@ source_file: Ch.2 Vectors.pdf
 drive_file_id: 1xCtvnNzKKZxIqkqMOLAWlC1qHbq_9TFN
 source_url: https://drive.google.com/file/d/1xCtvnNzKKZxIqkqMOLAWlC1qHbq_9TFN/view
 source_pages: 38
+lecturer_notes: typeset Chapter 2 (LN)
 tags: [lecture, vectors-and-matrices]
 ---
 
@@ -15,23 +16,24 @@ tags: [lecture, vectors-and-matrices]
 > [!abstract] Overview
 > Vectors in $\mathbb R^n$: addition, scalar multiplication, span; the dot product, Cauchy–Schwarz and the triangle inequality; orthonormal bases; cross and triple products; lines and planes; index notation ($\delta_{ij}$, $\varepsilon_{ijk}$, summation convention) with its applications; then general vector spaces over $\mathbb R$ or $\mathbb C$: subspaces, linear independence, bases and dimension, inner products on real and complex spaces, and an integral inner product on a function space.
 > Prerequisite: [[Vectors and Matrices - Chapter 1 Complex Numbers]].
+> Page numbers refer to the handwritten notes; "LN" pages refer to the lecturer's typeset notes for this chapter, which were used to complete this note.
 
 ## Results index
 
 | Result | Statement in brief | Page |
 | --- | --- | --- |
-| [[#Definition — Vector, unit vector, vector space]] | $\overrightarrow{AB}$, $\hat{\mathbf v}=\mathbf v/\lvert\mathbf v\rvert$ | 1 |
+| [[#Definitions 2.1.1–2.1.2 — Vector, unit vector, vector space]] | $\overrightarrow{AB}$, $\hat{\mathbf v}=\mathbf v/\lvert\mathbf v\rvert$ | 1 |
 | [[#Vector addition]] | parallelogram rule; abelian group | 1–2 |
 | [[#Scalar multiplication]] | $\lvert\lambda\mathbf a\rvert=\lvert\lambda\rvert\lvert\mathbf a\rvert$ | 2–3 |
 | [[#Definition — Linear combination, span, parallel]] | $\operatorname{span}\{\mathbf a,\mathbf b\}$ | 3 |
 | [[#Definition — Dot product]] | $\mathbf a\cdot\mathbf b=\lvert\mathbf a\rvert\lvert\mathbf b\rvert\cos\theta$ | 4 |
 | [[#Definition — Orthogonality and projection]] | $(\hat{\mathbf a}\cdot\mathbf b)\hat{\mathbf a}$ | 5 |
 | [[#Cosine rule]] | from $\lvert\mathbf{AC}-\mathbf{AB}\rvert^2$ | 5 |
-| [[#Definition — Inner product]] | symmetric, linear, positive definite | 6 |
-| [[#Theorem — Cauchy-Schwarz inequality]] | $\lvert\mathbf x\cdot\mathbf y\rvert\le\lvert\mathbf x\rvert\lvert\mathbf y\rvert$ | 7–8 |
-| [[#Theorem — Triangle inequality]] | $\lvert\mathbf x+\mathbf y\rvert\le\lvert\mathbf x\rvert+\lvert\mathbf y\rvert$ | 8 |
+| [[#Definition 2.2.1 — Inner product]] | symmetric, linear, positive definite | 6 |
+| [[#Theorem 2.2.2 — Cauchy-Schwarz inequality]] | $\lvert\mathbf x\cdot\mathbf y\rvert\le\lvert\mathbf x\rvert\lvert\mathbf y\rvert$ | 7–8 |
+| [[#Theorem 2.2.3 — Triangle inequality]] | $\lvert\mathbf x+\mathbf y\rvert\le\lvert\mathbf x\rvert+\lvert\mathbf y\rvert$ | 8 |
 | [[#Definition — Orthonormal basis]] | $\mathbf e_i\cdot\mathbf e_j=\delta_{ij}$, $a_i=\mathbf e_i\cdot\mathbf a$ | 9–10 |
-| [[#Definition — Cross product]] | $\lvert\mathbf a\rvert\lvert\mathbf b\rvert\sin\theta\,\hat{\mathbf n}$ | 10 |
+| [[#Definition 2.4.1 — Cross product]] | $\lvert\mathbf a\rvert\lvert\mathbf b\rvert\sin\theta\,\hat{\mathbf n}$ | 10 |
 | [[#Proposition — Properties of the cross product]] | antisymmetric, bilinear, $\perp$ to both | 11 |
 | [[#Cross product in components]] | determinant formula | 12 |
 | [[#Definition — Scalar triple product]] | $[\mathbf a,\mathbf b,\mathbf c]$, signed volume | 13–14 |
@@ -41,31 +43,31 @@ tags: [lecture, vectors-and-matrices]
 | [[#Intersection of a line and a plane]] | unique point iff $\mathbf u\cdot\mathbf n\ne0$ | 16 |
 | [[#Shortest distance between two lines]] | $\lvert(\mathbf a_1-\mathbf a_2)\cdot\hat{\mathbf n}\rvert$ | 17 |
 | [[#Vector equations]] | $\mathbf r+\mathbf a\times(\mathbf b\times\mathbf r)=\mathbf c$ | 18–19 |
-| [[#Definition — Kronecker delta and Levi-Civita symbol]] | $\delta_{ij}$, $\varepsilon_{ijk}$ | 19–20 |
+| [[#Definitions 2.7.1–2.7.2 — Kronecker delta and Levi-Civita symbol]] | $\delta_{ij}$, $\varepsilon_{ijk}$ | 19–20 |
 | [[#Einstein summation convention]] | repeated index is summed | 21 |
-| [[#Proposition — Epsilon identities]] | $\varepsilon_{ijk}\varepsilon_{pqk}=\delta_{ip}\delta_{jq}-\delta_{iq}\delta_{jp}$ | 22 |
+| [[#Proposition 2.7.3 — Epsilon identities]] | $\varepsilon_{ijk}\varepsilon_{pqk}=\delta_{ip}\delta_{jq}-\delta_{iq}\delta_{jp}$ | 22 |
 | [[#Proof of the vector triple product identity]] | via epsilon identity | 22 |
-| [[#Lagrange's identity]] | $(\mathbf a\times\mathbf b)\cdot(\mathbf b\times\mathbf c)$ | 23 |
+| [[#Proposition 2.7.6 — Lagrange's identity]] | $(\mathbf a\times\mathbf b)\cdot(\mathbf b\times\mathbf c)$ | 23 |
 | [[#Signed area in two dimensions]] | $[\mathbf a,\mathbf b]=a_1b_2-a_2b_1$ | 23–24 |
 | [[#Spherical trigonometry]] | spherical cosine rule | 24 |
 | [[#Spheres and balls]] | $\lvert\mathbf x-\mathbf a\rvert=r$ | 25 |
-| [[#Definition — Vector space over a field]] | $\mathbb F=\mathbb R$ or $\mathbb C$; $\mathbb R^n$, $\mathbb C^n$ | 26–27 |
-| [[#Definition — Subspace]] | closed under linear combinations | 27–28 |
-| [[#Definition — Linear independence]] | $\sum\lambda_i\mathbf v_i=\mathbf 0\Rightarrow\lambda_i=0$ | 29 |
-| [[#Proposition — Independence and the scalar triple product]] | $[\mathbf a,\mathbf b,\mathbf c]\ne0\iff$ independent | 30 |
-| [[#Definition — Basis]] | spans and independent; unique coordinates | 30–31 |
-| [[#Theorem — All bases have the same size]] | basis size is well defined | 32 |
-| [[#Definition — Dimension]] | $\dim V$; $\dim_{\mathbb R}\mathbb C^n=2n$ | 32 |
-| [[#Proposition — Spanning and independent sets in dimension n]] | $m\ge n$, $k\le n$; extend/reduce to a basis | 33 |
-| [[#Definition — Inner product over a complex vector space]] | Hermitian symmetry, sesquilinear, $\langle\mathbf z,\mathbf w\rangle=\sum\bar z_jw_j$ | 33–34 |
-| [[#Theorem — Cauchy-Schwarz and triangle inequalities for inner products]] | $\lvert\langle\mathbf v,\mathbf w\rangle\rvert\le\lVert\mathbf v\rVert\lVert\mathbf w\rVert$ in any inner product space | 36–37 |
-| [[#Proposition — Orthogonality and linear independence]] | non-zero mutually orthogonal vectors are independent | 37 |
-| [[#Example — Integral inner product]] | $\langle f,g\rangle=\int_0^1fg\,dx$ | 38 |
-| [[#Example — Orthogonal sine functions]] | $\sin(n\pi x)$ orthogonal; $V$ is infinite-dimensional | 38 |
+| [[#Definition 2.8.3 — Vector space over a field]] | $\mathbb F=\mathbb R$ or $\mathbb C$; $\mathbb R^n$, $\mathbb C^n$ | 26–27 |
+| [[#Definition 2.9.2 — Subspace]] | closed under linear combinations | 27–28 |
+| [[#Definition 2.9.5 — Linear independence]] | $\sum\lambda_i\mathbf v_i=\mathbf 0\Rightarrow\lambda_i=0$ | 29 |
+| [[#Proposition 2.9.7 — Independence and the scalar triple product]] | $[\mathbf a,\mathbf b,\mathbf c]\ne0\iff$ independent | 30 |
+| [[#Definition 2.9.8 — Basis]] | spans and independent; unique coordinates | 30–31 |
+| [[#Theorem 2.9.11 — All bases have the same size]] | basis size is well defined | 32 |
+| [[#Definition 2.9.12 — Dimension]] | $\dim V$; $\dim_{\mathbb R}\mathbb C^n=2n$ | 32 |
+| [[#Proposition 2.9.15 — Spanning and independent sets in dimension n]] | $m\ge n$, $k\le n$; extend/reduce to a basis | 33 |
+| [[#Definition 2.10.2 — Inner product over a complex vector space]] | Hermitian symmetry, sesquilinear, $\langle\mathbf z,\mathbf w\rangle=\sum\bar z_jw_j$ | 33–34 |
+| [[#Theorem 2.10.6 — Cauchy-Schwarz and triangle inequalities for inner products]] | $\lvert\langle\mathbf v,\mathbf w\rangle\rvert\le\lVert\mathbf v\rVert\lVert\mathbf w\rVert$ in any inner product space | 36–37 |
+| [[#Proposition 2.10.7 — Orthogonality and linear independence]] | non-zero mutually orthogonal vectors are independent | 37 |
+| [[#Example 2.10.8 — Integral inner product]] | $\langle f,g\rangle=\int_0^1fg\,dx$ | 38 |
+| [[#Example 2.10.9 — Orthogonal sine functions]] | $\sin(n\pi x)$ orthogonal; $V$ is infinite-dimensional | 38 |
 
 ## 2.1 Vectors
 
-### Definition — Vector, unit vector, vector space
+### Definitions 2.1.1–2.1.2 — Vector, unit vector, vector space
 
 A **vector** is specified by a positive magnitude and a direction in space. Represent it by $\mathbf v=\overrightarrow{AB}$, whose length is $|\mathbf v|$ and whose direction and sense run from $A$ to $B$. If $O$ is the origin, the **position vector** of $A$ is $\mathbf a=\overrightarrow{OA}$.
 
@@ -207,7 +209,7 @@ If $\theta=\pi/2$ the last term vanishes: Pythagoras' theorem.
 \end{document}
 ```
 
-### Definition — Inner product
+### Definition 2.2.1 — Inner product
 
 Let $V$ be a real vector space. An **inner product** on $V$ is a map $V\times V\to\mathbb R$, written $\langle\mathbf x,\mathbf y\rangle$, such that for all $\mathbf x,\mathbf y,\mathbf z\in V$, $\alpha,\beta\in\mathbb R$:
 
@@ -217,7 +219,7 @@ Let $V$ be a real vector space. An **inner product** on $V$ is a map $V\times V\
 
 By (1) and (2), inner products are **bilinear**. **Norm:** $\|\mathbf a\|=\sqrt{\mathbf a\cdot\mathbf a}=|\mathbf a|$.
 
-### Theorem — Cauchy-Schwarz inequality
+### Theorem 2.2.2 — Cauchy-Schwarz inequality
 
 For all $\mathbf x,\mathbf y\in\mathbb R^n$: $|\mathbf x\cdot\mathbf y|\le|\mathbf x||\mathbf y|$.
 
@@ -229,13 +231,17 @@ Take non-negative square roots.
 
 It also holds for any inner product on any real vector space: $|\langle\mathbf x,\mathbf y\rangle|\le\|\mathbf x\|\|\mathbf y\|$, with $\|\mathbf x\|=\sqrt{\langle\mathbf x,\mathbf x\rangle}$. **Equality** holds iff $\mathbf x=\lambda\mathbf y$ or $\mathbf y=\lambda\mathbf x$.
 
-### Theorem — Triangle inequality
+### Theorem 2.2.3 — Triangle inequality
 
 $|\mathbf x+\mathbf y|\le|\mathbf x|+|\mathbf y|$.
 
 **Proof.**
 $$|\mathbf x+\mathbf y|^2=|\mathbf x|^2+|\mathbf y|^2+2\,\mathbf x\cdot\mathbf y\le|\mathbf x|^2+|\mathbf y|^2+2|\mathbf x||\mathbf y|=(|\mathbf x|+|\mathbf y|)^2,$$
 using Cauchy–Schwarz.
+
+**Remark 2.2.4 (defining geometry from the scalar product).** The construction can be reversed. Starting from coordinates in $\mathbb R^n$, define $\mathbf a\cdot\mathbf b:=\sum_{i=1}^na_ib_i$ without using angles, then $|\mathbf a|:=\sqrt{\mathbf a\cdot\mathbf a}$ and, for non-zero vectors, the angle
+$$\theta:=\arccos\Big(\frac{\mathbf a\cdot\mathbf b}{|\mathbf a||\mathbf b|}\Big)\in[0,\pi].$$
+Cauchy–Schwarz guarantees that the fraction lies in $[-1,1]$, so this is well defined. More generally, an inner product on a real vector space determines lengths and angles in this way.
 
 ## 2.3 Orthonormal bases
 
@@ -253,7 +259,7 @@ The **standard basis** $\mathbf e_1=(1,0,0)$, $\mathbf e_2=(0,1,0)$, $\mathbf e_
 
 ## 2.4 Vector or cross product
 
-### Definition — Cross product
+### Definition 2.4.1 — Cross product
 
 The **vector product** of $\mathbf a,\mathbf b$ is written $\mathbf a\times\mathbf b$ or $\mathbf a\wedge\mathbf b$:
 $$\mathbf a\times\mathbf b=|\mathbf a||\mathbf b|\sin\theta\,\hat{\mathbf n},$$
@@ -498,7 +504,7 @@ a contradiction — no solution.
 
 Take a right-handed orthonormal basis $\{\mathbf e_1,\mathbf e_2,\mathbf e_3\}$, with indices $i,j,k$ ranging over $1,2,3$.
 
-### Definition — Kronecker delta and Levi-Civita symbol
+### Definitions 2.7.1–2.7.2 — Kronecker delta and Levi-Civita symbol
 
 $$\delta_{ij}=\begin{cases}1&i=j\\0&i\ne j\end{cases},\qquad\varepsilon_{ijk}=\begin{cases}1&(i,j,k)\text{ an even permutation of }(1,2,3)\\-1&(i,j,k)\text{ an odd permutation of }(1,2,3)\\0&\text{otherwise.}\end{cases}$$
 
@@ -524,11 +530,22 @@ A repeated index is summed:
 
 See [[Kronecker Delta, Levi-Civita Symbol and Einstein Summation - A First-Year Guide]] for practice.
 
-### Proposition — Epsilon identities
+### Proposition 2.7.3 — Epsilon identities
 
 $$\varepsilon_{ijk}\varepsilon_{pqr}=\begin{vmatrix}\delta_{ip}&\delta_{iq}&\delta_{ir}\\\delta_{jp}&\delta_{jq}&\delta_{jr}\\\delta_{kp}&\delta_{kq}&\delta_{kr}\end{vmatrix}=\delta_{ip}\delta_{jq}\delta_{kr}-\delta_{ip}\delta_{jr}\delta_{kq}+\delta_{iq}\delta_{jr}\delta_{kp}-\delta_{iq}\delta_{jp}\delta_{kr}+\delta_{ir}\delta_{jp}\delta_{kq}-\delta_{ir}\delta_{jq}\delta_{kp},$$
 and contracting indices:
 $$\varepsilon_{ijk}\varepsilon_{pqk}=\delta_{ip}\delta_{jq}-\delta_{iq}\delta_{jp},\qquad\varepsilon_{ijk}\varepsilon_{pjk}=2\delta_{ip},\qquad\varepsilon_{ijk}\varepsilon_{ijk}=6.$$
+
+**Proof.** Both sides of the first identity change sign when two of $i,j,k$ are swapped, and likewise for $p,q,r$; both vanish if either triple has a repeated index. So it suffices to check $i=p=1$, $j=q=2$, $k=r=3$, where both sides equal $1$. Setting $r=k$ and summing, using $\delta_{kk}=3$ and $\delta_{ik}\delta_{kj}=\delta_{ij}$,
+$$\begin{aligned}
+\varepsilon_{ijk}\varepsilon_{pqk}&=3\delta_{ip}\delta_{jq}-\delta_{ip}\delta_{jq}+\delta_{iq}\delta_{jp}-3\delta_{iq}\delta_{jp}+\delta_{iq}\delta_{jp}-\delta_{ip}\delta_{jq}\\
+&=\delta_{ip}\delta_{jq}-\delta_{iq}\delta_{jp}.
+\end{aligned}$$
+Contracting again, $\varepsilon_{ijk}\varepsilon_{pjk}=3\delta_{ip}-\delta_{ip}=2\delta_{ip}$ and $\varepsilon_{ijk}\varepsilon_{ijk}=2\delta_{ii}=6$.
+
+**Remark 2.7.4.** The factors $2$ and $6$ can be seen directly: for fixed $i=p$ there are exactly two choices of $(j,k)$ with $\varepsilon_{ijk}\ne0$, each contributing $1$; for $i\ne p$ the two symbols are never both non-zero; summing over $i$ counts all six permutations of $(1,2,3)$.
+
+**Exercise 2.7.5.** Verify the epsilon identities directly from the values $0,\pm1$ of $\varepsilon_{ijk}$, and compare with the contraction argument.
 
 ### Proof of the vector triple product identity
 
@@ -541,7 +558,7 @@ $$\begin{aligned}
 &=a_jb_ic_j-a_jb_jc_i=(\mathbf a\cdot\mathbf c)b_i-(\mathbf a\cdot\mathbf b)c_i.
 \end{aligned}$$
 
-### Lagrange's identity
+### Proposition 2.7.6 — Lagrange's identity
 
 $$(\mathbf a\times\mathbf b)\cdot(\mathbf b\times\mathbf c)=(\mathbf a\cdot\mathbf b)(\mathbf b\cdot\mathbf c)-(\mathbf a\cdot\mathbf c)|\mathbf b|^2.$$
 
@@ -579,7 +596,9 @@ is the **signed area** of the parallelogram generated by $\mathbf a,\mathbf b$: 
 ```
 *Left: $[\mathbf a,\mathbf b]>0$ ($\mathbf b$ counterclockwise from $\mathbf a$). Right: $[\mathbf a,\mathbf b]<0$ ($\mathbf b$ clockwise from $\mathbf a$).*
 
-**Remark.** If $\mathbf a,\mathbf b$ are linearly dependent then $[\mathbf a,\mathbf b]=0$ — they are collinear.
+**Remark.** If $\mathbf a,\mathbf b$ are linearly dependent then $[\mathbf a,\mathbf b]=0$ — they are collinear. More generally, an antisymmetric symbol with $n$ indices can be defined in $\mathbb R^n$; contracting $\varepsilon_{ijk}$ with two vectors returns a vector only in dimension $3$, while in dimension $2$, $\varepsilon_{ij}a_ib_j$ is a scalar.
+
+**Exercise 2.7.7.** Compare the signed area $[\mathbf a,\mathbf b]$ in $\mathbb R^2$ with the signed volume $[\mathbf a,\mathbf b,\mathbf c]$ in $\mathbb R^3$: what happens when two vectors are swapped, or when the vectors are linearly dependent?
 
 ### Spherical trigonometry
 
@@ -626,13 +645,13 @@ $|\mathbf x-\mathbf a|\le r$ is the **closed ball**, $|\mathbf x-\mathbf a|<r$ t
 
 **Coordinate spaces.** $\mathbb R^n=\{\mathbf x=(x_1,\dots,x_n):x_i\in\mathbb R\}$ with componentwise addition $\mathbf x+\mathbf y=(x_1+y_1,\dots,x_n+y_n)$ and $\lambda\mathbf x=(\lambda x_1,\dots,\lambda x_n)$, $\lambda\in\mathbb R$. Likewise $\mathbb C^n=\{\mathbf z=(z_1,\dots,z_n):z_i\in\mathbb C\}$ with scalars $\lambda\in\mathbb C$.
 
-### Definition — Vector space over a field
+### Definition 2.8.3 — Vector space over a field
 
 For a field $\mathbb F$, a **vector space over $\mathbb F$** is a set $V$ with vector addition and multiplication by scalars in $\mathbb F$, satisfying the axioms seen before. Here $\mathbb F=\mathbb R$ or $\mathbb F=\mathbb C$.
 
 **Examples.**
 - $\mathbb C$ is a complex vector space (each $z$ is a scalar multiple of $1$) and also a real vector space (each $z=x+iy$ with $x,y$ real).
-- Vectors need not be tuples of numbers: $V=\{f:[0,1]\to\mathbb R:\ f\text{ smooth},\ f(0)=f(1)=0\}$.
+- Vectors need not be tuples of numbers: $V=\{f:[0,1]\to\mathbb R:\ f\text{ smooth},\ f(0)=f(1)=0\}$, with pointwise operations $(f+g)(x)=f(x)+g(x)$, $(\lambda f)(x)=\lambda f(x)$. Linear combinations of smooth functions vanishing at $0$ and $1$ are again such functions, the zero vector is the zero function, and the other axioms follow from those of $\mathbb R$ at each $x$. So $V$ is a real vector space.
 
 ## 2.9 Subspaces, linear independence and bases
 
@@ -640,7 +659,7 @@ For a field $\mathbb F$, a **vector space over $\mathbb F$** is a set $V$ with v
 $$\operatorname{span}\{\mathbf v_1,\dots,\mathbf v_r\}=\Big\{\sum_{i=1}^r\lambda_i\mathbf v_i:\ \lambda_i\in\mathbb F\Big\}.$$
 The vectors **span** $V$ if this set equals $V$.
 
-### Definition — Subspace
+### Definition 2.9.2 — Subspace
 
 A non-empty subset $U\subseteq V$ is a **subspace** if $\lambda\mathbf u+\mu\mathbf w\in U$ whenever $\mathbf u,\mathbf w\in U$ and $\lambda,\mu\in\mathbb F$. Every span is a subspace. The trivial subspaces of $V$ are $V$ and $\{\mathbf 0\}$.
 
@@ -652,7 +671,7 @@ A non-empty subset $U\subseteq V$ is a **subspace** if $\lambda\mathbf u+\mu\mat
 $$\lambda\mathbf v_1+\mu\mathbf v_2=(\lambda+\mu,\ \mu,\ -2\lambda-3\mu)=(x,y,z),$$
 which satisfy $2x+y+z=0$ (i.e. $\mathbf v_3\cdot\mathbf r=0$). But $P=\{\mathbf r\in\mathbb R^3:\mathbf v_3\cdot\mathbf r=4\}$ is not a subspace (it does not contain $\mathbf 0$).
 
-### Definition — Linear independence
+### Definition 2.9.5 — Linear independence
 
 $\mathbf v_1,\dots,\mathbf v_n$ are **linearly independent** if $\lambda_1\mathbf v_1+\dots+\lambda_n\mathbf v_n=\mathbf 0$ implies $\lambda_i=0$ for all $i$. Otherwise they are **linearly dependent**: if $\lambda_j\ne0$ then
 $$\mathbf v_j=-\sum_{i\ne j}\frac{\lambda_i}{\lambda_j}\mathbf v_i,$$
@@ -662,7 +681,7 @@ so at least one vector is a linear combination of the others.
 
 Any set containing $\mathbf 0$ is linearly dependent.
 
-### Proposition — Independence and the scalar triple product
+### Proposition 2.9.7 — Independence and the scalar triple product
 
 For $\mathbf a,\mathbf b,\mathbf c\in\mathbb R^3$: $\ \mathbf a\cdot(\mathbf b\times\mathbf c)\ne0$ if and only if $\mathbf a,\mathbf b,\mathbf c$ are linearly independent.
 
@@ -672,7 +691,7 @@ Dotting with $\mathbf c\times\mathbf a$ and $\mathbf a\times\mathbf b$ gives $\b
 
 ($\Leftarrow$) If they are independent, the parallelepiped they span has non-zero volume, and the volume is $|\mathbf a\cdot(\mathbf b\times\mathbf c)|$, so $\mathbf a\cdot(\mathbf b\times\mathbf c)\ne0$.
 
-### Definition — Basis
+### Definition 2.9.8 — Basis
 
 A **basis** of $V$ is a set $B=\{\mathbf e_1,\dots,\mathbf e_n\}$ that spans $V$ and is linearly independent. Every $\mathbf v\in V$ then has a unique expression
 $$\mathbf v=\sum_{i=1}^nv^i\mathbf e_i,$$
@@ -686,13 +705,14 @@ and the $v^i$ are the **coordinates** of $\mathbf v$.
 - spanning: $(x,y)=\frac{x+y}2\mathbf b_1+\frac{x-y}2\mathbf b_2$;
 - independent: $\alpha\mathbf b_1+\beta\mathbf b_2=\mathbf 0$ gives $\alpha+\beta=0$ and $\alpha-\beta=0$, so $\alpha=\beta=0$.
 
-So $\{\mathbf e_1,\mathbf e_2\}$ and $\{\mathbf b_1,\mathbf b_2\}$ are two bases of $\mathbb R^2$. In general, two non-parallel vectors $\mathbf a,\mathbf b\in\mathbb R^2$ form a basis.
+So $\{\mathbf e_1,\mathbf e_2\}$ and $\{\mathbf b_1,\mathbf b_2\}$ are two bases of $\mathbb R^2$. In general, two non-parallel vectors $\mathbf a,\mathbf b\in\mathbb R^2$ form a basis: with $D=a_1b_2-a_2b_1\ne0$, the equation $(x,y)=\alpha\mathbf a+\beta\mathbf b$ has the unique solution
+$$\alpha=\frac{xb_2-yb_1}D,\qquad\beta=\frac{a_1y-a_2x}D.$$
 
-### Theorem — All bases have the same size
+### Theorem 2.9.11 — All bases have the same size
 
 Any two finite bases of a vector space contain the same number of vectors.
 
-### Definition — Dimension
+### Definition 2.9.12 — Dimension
 
 The **dimension** of a finite-dimensional vector space $V$ is the number of vectors in any basis of $V$.
 
@@ -705,7 +725,7 @@ The **dimension** of a finite-dimensional vector space $V$ is the number of vect
 > [!note] Dimension as free coordinates
 > $\dim V$ is the number of coordinates you can choose **freely** to specify a vector of $V$. Once a basis is fixed, a vector is exactly its list of $n=\dim V$ coordinates $(v^1,\dots,v^n)$, and any such list occurs, so there are no constraints between them. The number of components written down can be larger than this: the vectors in the plane $2x+y+z=0$ have three components $(x,y,z)$, but only two are free (choose $x,y$; then $z=-2x-y$), so that plane has dimension $2$. Likewise $\mathbb C^n$ has $n$ complex $=2n$ real free numbers, so $\dim_{\mathbb R}\mathbb C^n=2n$ while $\dim_{\mathbb C}\mathbb C^n=n$. 
 
-### Proposition — Spanning and independent sets in dimension n
+### Proposition 2.9.15 — Spanning and independent sets in dimension n
 
 Let $\dim V=n$.
 
@@ -716,7 +736,7 @@ Consequently, if $U$ is a subspace of a finite-dimensional $V$, choose a basis $
 
 ## 2.10 Inner products and orthogonality
 
-**Real inner product.** A real inner product satisfies symmetry, bilinearity and positive definiteness (see [[#Definition — Inner product]]). The standard one on $\mathbb R^n$ is
+**Real inner product.** A real inner product satisfies symmetry, bilinearity and positive definiteness (see [[#Definition 2.2.1 — Inner product]]). The standard one on $\mathbb R^n$ is
 $$\langle\mathbf x,\mathbf y\rangle=\mathbf x\cdot\mathbf y=\sum_{i=1}^nx_iy_i=\mathbf x^{\mathsf T}\mathbf y.$$
 
 **Complex inner products.** For $\mathbf z,\mathbf w\in\mathbb C^n$ the attempt $\langle\mathbf z,\mathbf w\rangle:=\sum_jz_jw_j$ is replaced by
@@ -725,7 +745,7 @@ $$\langle\mathbf z,\mathbf w\rangle:=\sum_{j}\bar z_jw_j.$$
 > [!note] Explanation
 > The attempt fails positivity: for $\mathbf z=(i)\in\mathbb C^1$, $\sum z_j^2=-1$. With the conjugate, $\langle\mathbf z,\mathbf z\rangle=\sum|z_j|^2\ge0$.
 
-### Definition — Inner product over a complex vector space
+### Definition 2.10.2 — Inner product over a complex vector space
 
 An **inner product** on a complex vector space $V$ is a map $V\times V\to\mathbb C$, $(\mathbf v,\mathbf w)\mapsto\langle\mathbf v,\mathbf w\rangle$, such that
 
@@ -743,7 +763,7 @@ the dot product plus $i$ times the signed area ([[#Signed area in two dimensions
 
 **Norms and orthogonality.** The **induced norm** is $\|\mathbf v\|=\sqrt{\langle\mathbf v,\mathbf v\rangle}$, and $\mathbf v\perp\mathbf w\iff\langle\mathbf v,\mathbf w\rangle=0$. For the standard inner products, $\|\mathbf x\|=\sqrt{\sum_ix_i^2}$ on $\mathbb R^n$ and $\|\mathbf z\|=\sqrt{\sum_j|z_j|^2}$ on $\mathbb C^n$; also written $|\mathbf x|$, $|\mathbf z|$. In both cases $\langle\mathbf e_i,\mathbf e_j\rangle=\delta_{ij}$, and the coordinates are $x_i=\langle\mathbf e_i,\mathbf x\rangle$, $z_i=\langle\mathbf e_i,\mathbf z\rangle$.
 
-### Theorem — Cauchy-Schwarz and triangle inequalities for inner products
+### Theorem 2.10.6 — Cauchy-Schwarz and triangle inequalities for inner products
 
 In any real or complex inner product space,
 $$|\langle\mathbf v,\mathbf w\rangle|\le\|\mathbf v\|\|\mathbf w\|,\qquad\|\mathbf v+\mathbf w\|\le\|\mathbf v\|+\|\mathbf w\|.$$
@@ -772,7 +792,7 @@ $$\begin{aligned}
 \end{aligned}$$
 Both sides are non-negative, so taking square roots gives $\|\mathbf v+\mathbf w\|\le\|\mathbf v\|+\|\mathbf w\|$.
 
-### Proposition — Orthogonality and linear independence
+### Proposition 2.10.7 — Orthogonality and linear independence
 
 In a real or complex inner product space, non-zero mutually orthogonal vectors are linearly independent.
 
@@ -786,7 +806,7 @@ Since $\mathbf v_j\ne\mathbf 0$, positive definiteness gives $\|\mathbf v_j\|^2>
 
 **An inner product on a function space.** The following two examples use the space $V$ from Section 2.8.
 
-### Example — Integral inner product
+### Example 2.10.8 — Integral inner product
 
 Return to the space $V$ of smooth real functions vanishing at $0$ and $1$ (Section 2.8). Define
 $$\langle f,g\rangle:=\int_0^1f(x)g(x)\,dx.$$
@@ -795,7 +815,7 @@ $$\|f\|=\Big(\int_0^1f(x)^2dx\Big)^{1/2}.$$
 Cauchy–Schwarz becomes the integral inequality
 $$\Big|\int_0^1f(x)g(x)\,dx\Big|\le\Big(\int_0^1f(x)^2dx\Big)^{1/2}\Big(\int_0^1g(x)^2dx\Big)^{1/2}.$$
 
-### Example — Orthogonal sine functions
+### Example 2.10.9 — Orthogonal sine functions
 
 For each positive integer $n$, $f_n(x)=\sin(n\pi x)$ belongs to $V$. The product-to-sum identity gives
 $$\langle f_n,f_m\rangle=\int_0^1\sin(n\pi x)\sin(m\pi x)\,dx=\frac12\int_0^1\big(\cos((n-m)\pi x)-\cos((n+m)\pi x)\big)dx=\begin{cases}\frac12,&n=m,\\0,&n\ne m.\end{cases}$$

@@ -7,36 +7,40 @@ source_file: Ch.1 Complex Numbers.pdf
 drive_file_id: 1E1KSgIxdchM_LG5KujUe6JeqPhS3FChh
 source_url: https://drive.google.com/file/d/1E1KSgIxdchM_LG5KujUe6JeqPhS3FChh/view
 source_pages: 21
+lecturer_notes: typeset Chapter 1 (LN)
 tags: [lecture, vectors-and-matrices]
 ---
 
 # Vectors and Matrices — Chapter 1: Complex Numbers
 
 > [!abstract] Overview
-> Arithmetic, conjugate, modulus and argument of complex numbers; the Argand diagram; De Moivre's theorem; the complex exponential and Euler's formula; roots of unity; multi-valued logarithms and powers; lines, circles and transformations of the plane.
+> Arithmetic, conjugate, modulus and argument of complex numbers; the Argand diagram; De Moivre's theorem; the complex exponential and Euler's formula; roots of unity; power series and their radius of convergence; multi-valued logarithms and powers; lines, circles and transformations of the plane; and, as an aside, the extended complex plane.
 > Course chapters: 1 Complex Numbers · 2 Vectors · 3 Matrices · 4 Eigenvalues and Eigenvectors.
+> Page numbers refer to the handwritten notes; "LN" pages refer to the lecturer's typeset notes for this chapter, which were used to complete this note.
 
 ## Results index
 
 | Result | Statement in brief | Page |
 | --- | --- | --- |
-| [[#Definition — Complex numbers]] | $\mathbb C=\{x+iy\}$, $i^2=-1$ | 2 |
+| [[#Definition 1.2.1 — Complex numbers]] | $\mathbb C=\{x+iy\}$, $i^2=-1$ | 2 |
 | [[#Definition — Conjugate and modulus]] | $\bar z$, $\lvert z\rvert$, $z\bar z=\lvert z\rvert^2$ | 4 |
 | [[#Definition — Argument and polar form]] | $z=r(\cos\theta+i\sin\theta)$, $\arg z\in(-\pi,\pi]$ | 5 |
-| [[#Theorem — Fundamental theorem of algebra]] | degree $n$ polynomial has $n$ roots | 5 |
+| [[#Theorem 1.2.2 — Fundamental theorem of algebra]] | degree $n$ polynomial has $n$ roots | 5 |
 | [[#Proposition — Properties of the modulus]] | multiplicative; triangle inequalities | 6–7 |
-| [[#Lemma — Multiplying in polar form]] | moduli multiply, arguments add | 9 |
-| [[#Theorem — De Moivre's theorem]] | $(\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta$ | 10 |
+| [[#Lemma 1.4.1 — Multiplying in polar form]] | moduli multiply, arguments add | 9 |
+| [[#Theorem 1.4.2 — De Moivre's theorem]] | $(\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta$ | 10 |
 | [[#Definition — Complex exponential]] | $e^z=\sum z^n/n!$ | 11 |
 | [[#Proposition — Properties of the exponential]] | $e^ze^w=e^{z+w}$, $e^0=1$, $e^{-z}=1/e^z$, $(e^z)^n=e^{nz}$ | 11–13 |
 | [[#Definition — Complex sine and cosine]] | Euler's formula $e^{iz}=\cos z+i\sin z$ | 13 |
-| [[#Lemma — When the exponential equals 1]] | $e^z=1\iff z=2\pi in$; periodicity | 14 |
+| [[#Lemma 1.5.1 — When the exponential equals 1]] | $e^z=1\iff z=2\pi in$; periodicity | 14 |
 | [[#Roots of unity]] | $z^N=1\iff z=e^{2\pi ik/N}$ | 15 |
+| [[#Aside — Power series]] | radius of convergence; term-by-term differentiation | LN 10 |
 | [[#Definition — Logarithm]] | $\log z$, $\operatorname{Log}z$ | 16 |
 | [[#Definition — Complex powers]] | $z^\alpha=e^{\alpha L}$; number of values; power laws | 17 |
 | [[#Lines]] | $\bar wz-\bar wz_0=w\bar z-w\bar z_0$ | 19 |
 | [[#Circles]] | $\lvert z-c\rvert=\rho$ | 20 |
 | [[#Geometric transformations]] | translation, scaling, rotation, reflection, inversion | 21 |
+| [[#Aside — The extended complex plane]] | Riemann sphere; generalised circles; Möbius maps | LN 16 |
 
 ## 1.1 Real numbers
 
@@ -44,7 +48,7 @@ $\mathbb N\subset\mathbb Z\subset\mathbb Q\subset\mathbb R\subset\mathbb C$, whe
 
 ## 1.2 Complex numbers
 
-### Definition — Complex numbers
+### Definition 1.2.1 — Complex numbers
 
 $$\mathbb C=\{x+iy:\ x,y\in\mathbb R\},\qquad i^2=-1.$$
 For $z=x+iy$: **real part** $\operatorname{Re}(z)=x$, **imaginary part** $\operatorname{Im}(z)=y$.
@@ -86,7 +90,7 @@ $$\cos\theta=\frac xr=\frac x{\sqrt{x^2+y^2}},\qquad\sin\theta=\frac yr=\frac y{
 
 The argument of $0$ is undefined.
 
-### Theorem — Fundamental theorem of algebra
+### Theorem 1.2.2 — Fundamental theorem of algebra
 
 Every polynomial of degree $n\ge1$ with complex coefficients factors as
 $$p(z)=c_nz^n+\dots+c_0=c_n(z-\alpha_1)\cdots(z-\alpha_n),\qquad c_n\ne0,$$
@@ -174,7 +178,7 @@ Represent $z=x+iy$ by the point $(x,y)$, or by its position vector from the orig
 
 ## 1.4 De Moivre's theorem
 
-### Lemma — Multiplying in polar form
+### Lemma 1.4.1 — Multiplying in polar form
 
 For $z_j=r_j(\cos\theta_j+i\sin\theta_j)$, $j=1,2$:
 $$z_1z_2=r_1r_2\big(\cos(\theta_1+\theta_2)+i\sin(\theta_1+\theta_2)\big).$$
@@ -185,7 +189,7 @@ and use the angle addition formulae $\cos\theta_1\cos\theta_2-\sin\theta_1\sin\t
 
 **Remarks.** (1) Moduli multiply, arguments add: $\arg(z_1z_2)\equiv\arg(z_1)+\arg(z_2)\pmod{2\pi}$ for $z_1,z_2\ne0$. (2) Division: moduli divide, arguments subtract.
 
-### Theorem — De Moivre's theorem
+### Theorem 1.4.2 — De Moivre's theorem
 
 For $\theta\in\mathbb R$ and $n\in\mathbb Z$,
 $$(\cos\theta+i\sin\theta)^n=\cos(n\theta)+i\sin(n\theta).$$
@@ -239,7 +243,7 @@ $$e^{iz}=\cos z+i\sin z,\qquad z\in\mathbb C.$$
 **Real angles.** For $\theta\in\mathbb R$: $\operatorname{Re}(e^{i\theta})=\cos\theta$, $\operatorname{Im}(e^{i\theta})=\sin\theta$, $|e^{i\theta}|=1$. More generally for $x,y\in\mathbb R$:
 $$e^{x+iy}=e^x(\cos y+i\sin y),\qquad|e^{x+iy}|=e^x.$$
 
-### Lemma — When the exponential equals 1
+### Lemma 1.5.1 — When the exponential equals 1
 
 For $z\in\mathbb C$: $e^z=1\iff z=2\pi in$ for some $n\in\mathbb Z$.
 
@@ -261,6 +265,17 @@ They lie on the unit circle, equally spaced by angle $2\pi/N$; for $N\ge3$ they 
 **Roots of a non-zero complex number.** For $a=Re^{i\theta}$, $R>0$:
 $$z^N=a\iff z=R^{1/N}e^{i(\theta+2\pi n)/N},\qquad n=0,\dots,N-1,$$
 where $R^{1/N}$ is the positive real root. The roots are equally spaced on the circle of radius $R^{1/N}$. If $a=0$, the only root is $z=0$, with multiplicity $N$.
+
+### Aside — Power series
+
+A power series $\sum_{n=0}^\infty a_nz^n$ ($a_n\in\mathbb C$) has a **radius of convergence** $R\in[0,\infty]$:
+- $|z|<R$: the series converges absolutely;
+- $|z|>R$: it diverges;
+- $|z|=R$ (for $0<R<\infty$): each boundary point must be checked separately.
+
+If $R=0$ it converges only at $z=0$; if $R=\infty$ it converges on all of $\mathbb C$. Inside $|z|<R$ it can be differentiated term by term:
+$$f(z):=\sum_{n=0}^\infty a_nz^n\ \Longrightarrow\ f'(z)=\sum_{n=1}^\infty na_nz^{n-1}.$$
+For the exponential, sine and cosine series, $R=\infty$. (These facts are developed in the analysis courses.)
 
 ## 1.6 Logarithms and complex powers
 
@@ -342,6 +357,8 @@ For centre $c\in\mathbb C$ and radius $\rho>0$:
 | Reflection | $z\mapsto\bar z$ |
 | Complex inversion | $z\mapsto1/z$, $z\ne0$ |
 
+For real $\lambda<0$, $z\mapsto\lambda z$ scales by $|\lambda|$ and rotates through $\pi$; for $\lambda=0$ every point goes to $0$. The reciprocal map sends $re^{i\theta}\mapsto r^{-1}e^{-i\theta}$, so it combines inversion in the unit circle with reflection in the real axis.
+
 **Examples** with $z=1+i$ (blue $=z$, red $=$ image): translation $z\mapsto z+2-i$ gives $3$; scaling $z\mapsto2z$ gives $2+2i$; rotation $z\mapsto iz$ gives $-1+i$; reflection gives $1-i$; negative scaling $z\mapsto-z$ gives $-1-i$; reciprocal $z\mapsto1/z$ gives $\frac{1-i}2$.
 
 ```tikz
@@ -370,3 +387,13 @@ For centre $c\in\mathbb C$ and radius $\rho>0$:
 \end{tikzpicture}
 \end{document}
 ```
+
+### Aside — The extended complex plane
+
+Adjoin one point $\infty$ to get $\hat{\mathbb C}=\mathbb C\cup\{\infty\}$ (also written $\mathbb C_\infty$). By **stereographic projection** it is identified with the **Riemann sphere**: view $\mathbb C$ as the equatorial plane of the unit sphere, draw the line from the north pole through a point of the plane, and take its other intersection with the sphere. The north pole corresponds to $\infty$. Under this correspondence:
+- circles in $\mathbb C$ correspond to circles on the sphere avoiding the north pole;
+- lines in $\mathbb C$, together with $\infty$, correspond to circles through the north pole.
+
+So lines and circles can be treated together as **generalised circles**. Translations, non-zero complex scalings and the reciprocal map generate the [[Möbius Transformations|Möbius transformations]]
+$$z\longmapsto\frac{az+b}{cz+d},\qquad a,b,c,d\in\mathbb C,\ ad-bc\ne0,$$
+which act on $\hat{\mathbb C}$ and send generalised circles to generalised circles. For $c\ne0$ the pole $-d/c$ goes to $\infty$ and $\infty$ goes to $a/c$; for $c=0$, $\infty$ is fixed. In particular $z\mapsto1/z$ exchanges $0$ and $\infty$. This is context only: no theory of the Riemann sphere is needed for the calculations above.

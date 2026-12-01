@@ -18,7 +18,7 @@ $$e^z=\sum_{n\ge0}\frac{z^n}{n!},\qquad\cos z=\frac{e^{iz}+e^{-iz}}2,\qquad\sin 
 
 - **Properties.** $e^ze^w=e^{z+w}$, $e^0=1$, $e^{-z}=1/e^z$, $(e^z)^n=e^{nz}$; so $e^z\ne0$. *Idea:* multiply the series and use the binomial theorem. → [[Vectors and Matrices - Chapter 1 Complex Numbers#Proposition — Properties of the exponential|proof]]
 - **Euler's formula.** $e^{iz}=\cos z+i\sin z$ for all $z\in\mathbb C$; $e^{x+iy}=e^x(\cos y+i\sin y)$, $|e^{x+iy}|=e^x$. → [[Vectors and Matrices - Chapter 1 Complex Numbers#Definition — Complex sine and cosine|lecture]]
-- **Lemma.** $e^z=1\iff z=2\pi in$; hence $e^z=e^w\iff z-w\in2\pi i\mathbb Z$. → [[Vectors and Matrices - Chapter 1 Complex Numbers#Lemma — When the exponential equals 1|proof]]
+- **Lemma.** $e^z=1\iff z=2\pi in$; hence $e^z=e^w\iff z-w\in2\pi i\mathbb Z$. → [[Vectors and Matrices - Chapter 1 Complex Numbers#Lemma 1.5.1 — When the exponential equals 1|proof]]
 
 ## Pitfalls
 

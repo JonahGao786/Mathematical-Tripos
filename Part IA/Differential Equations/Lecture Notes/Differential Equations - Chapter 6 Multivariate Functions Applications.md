@@ -6,14 +6,14 @@ chapter: 6
 source_file: Ch.6 Multivariate Functions Application.pdf
 drive_file_id: 19RlohvUsewtUnZL3-iyPLwzOtwX2UmAi
 source_url: https://drive.google.com/file/d/19RlohvUsewtUnZL3-iyPLwzOtwX2UmAi/view
-source_pages: 14
+source_pages: 20
 tags: [lecture, differential-equations]
 ---
 
 # Differential Equations — Chapter 6: Multivariate Functions — Applications
 
 > [!abstract] Overview
-> For $f(x,y)$, the gradient $\nabla f=(f_x,f_y)$ gives the change of $f$ along any displacement, $df=d\mathbf s\cdot\nabla f$. The directional derivative is $\hat{\mathbf s}\cdot\nabla f$. $\nabla f$ points the way $f$ increases fastest, its length is that fastest rate, and it is perpendicular to the contours. Stationary points are where $\nabla f=\mathbf 0$: local maxima, local minima and saddle points, told apart by their contours. To classify them, expand $f$ by Taylor's theorem; the second-order term is a quadratic form in the Hessian matrix $H$. Positive definite $H$ (all eigenvalues positive, or all leading minors positive by Sylvester's criterion) gives a minimum, negative definite a maximum, mixed signs a saddle, and zero eigenvalues need higher-order terms. Finally, systems of linear ODEs $\dot{\mathbf Y}=M\mathbf Y+\mathbf F$ are solved with the eigenvectors of $M$, and the eigenvalues determine the phase portrait near the fixed point.
+> For $f(x,y)$, the gradient $\nabla f=(f_x,f_y)$ gives the change of $f$ along any displacement, $df=d\mathbf s\cdot\nabla f$. The directional derivative is $\hat{\mathbf s}\cdot\nabla f$. $\nabla f$ points the way $f$ increases fastest, its length is that fastest rate, and it is perpendicular to the contours. Stationary points are where $\nabla f=\mathbf 0$: local maxima, local minima and saddle points, told apart by their contours. To classify them, expand $f$ by Taylor's theorem; the second-order term is a quadratic form in the Hessian matrix $H$. Positive definite $H$ (all eigenvalues positive, or all leading minors positive by Sylvester's criterion) gives a minimum, negative definite a maximum, mixed signs a saddle, and zero eigenvalues need higher-order terms. Finally, systems of linear ODEs $\dot{\mathbf Y}=M\mathbf Y+\mathbf F$ are solved with the eigenvectors of $M$, and the eigenvalues determine the phase portrait near the fixed point (saddle, node, spiral, centre). Nonlinear systems are linearised about their fixed points, and first-order wave equations are solved along characteristics.
 > Prerequisite: [[Differential Equations - Chapter 3 Partial Differentiation]] (partial derivatives, chain rule).
 
 ## Results index
@@ -35,7 +35,10 @@ tags: [lecture, differential-equations]
 | [[#4. Systems of linear ODEs]] | $\dot{\mathbf Y}=M\mathbf Y+\mathbf F$; reduce to one 2nd-order ODE, or the reverse | 10–11 |
 | [[#4.1 Matrix methods]] | $\mathbf Y_c=\mathbf ve^{\lambda t}$ with $M\mathbf v=\lambda\mathbf v$; worked example | 11–13 |
 | [[#Definition — Phase space and phase portrait]] | trajectories of $\dot{\mathbf Y}=M\mathbf Y$ | 13 |
-| [[#Classification of the fixed point]] | saddle, unstable/stable node, complex pair | 13–14 |
+| [[#Classification of the fixed point]] | saddle, unstable/stable node; spirals and centre for complex eigenvalues | 13–15 |
+| [[#Definition — Equilibrium point]] | $f(x_0,y_0)=0=g(x_0,y_0)$ | 16 |
+| [[#Linearisation about a fixed point]] | $(\dot\xi,\dot\eta)^{\mathsf T}=M(\xi,\eta)^{\mathsf T}$, $M$ the Jacobian; predator–prey example | 16–19 |
+| [[#Method of characteristics]] | $\psi_t-c\psi_x=0$: $\psi$ constant along $x=x_0-ct$ | 19–20 |
 
 **Outline of the chapter:** directional derivatives; stationary points; coupled systems of first-order ODEs; partial differential equations.
 
@@ -217,7 +220,7 @@ $$\delta\mathbf x^{\mathsf T}H\,\delta\mathbf x=(\delta x_1,\delta x_2,\dots,\de
 - If some eigenvalues are zero and all the others have the same sign, we need higher terms in the Taylor series to classify the stationary point.
 
 > [!note] Explanation
-> In these coordinates $\delta x_i$ means the component along the $i$th eigenvector. One positive and one negative eigenvalue already give a direction in which $f$ rises and one in which it falls, so a zero eigenvalue elsewhere does not matter: e.g. $x^2-y^2+z^4$ has $H=\operatorname{diag}(2,-2,0)$ at the origin and is a saddle there. The real eigenvalues and the orthogonal diagonalisation come from the [[Vectors and Matrices - Chapter 4 Eigenvalues and Eigenvectors#Theorem — Eigenvalues of Hermitian matrices|theorem on Hermitian and symmetric matrices]].
+> In these coordinates $\delta x_i$ means the component along the $i$th eigenvector. One positive and one negative eigenvalue already give a direction in which $f$ rises and one in which it falls, so a zero eigenvalue elsewhere does not matter: e.g. $x^2-y^2+z^4$ has $H=\operatorname{diag}(2,-2,0)$ at the origin and is a saddle there. The real eigenvalues and the orthogonal diagonalisation come from the [[Vectors and Matrices - Chapter 4 Eigenvalues and Eigenvectors#Theorem 4.6.1 — Eigenvalues of Hermitian matrices|theorem on Hermitian and symmetric matrices]].
 
 **Example.** $f(x,y)=x^2+y^4$ has a (global) minimum at $(x,y)=(0,0)$. Here $\nabla f=(2x,4y^3)$ and
 $$H=\begin{pmatrix}2&0\\0&12y^2\end{pmatrix}=\begin{pmatrix}2&0\\0&0\end{pmatrix}\ \text{at }(0,0)\ \Rightarrow\ \lambda_1=2,\ \lambda_2=0.$$
@@ -333,6 +336,11 @@ with eigenvalues $\lambda_1,\lambda_2$ and eigenvectors $\mathbf v_1,\mathbf v_2
 3. **$\lambda_1,\lambda_2$ a complex conjugate pair**: $\lambda_2=\bar\lambda_1$, $\mathbf v_2=\bar{\mathbf v}_1$, and the real solutions are
 $$\mathbf Y(t)=C\mathbf v_1e^{\operatorname{Re}(\lambda_1)t}e^{i\operatorname{Im}(\lambda_1)t}+\text{c.c.},$$
 where $C$ is a complex constant and c.c. denotes the complex conjugate of the first term.
+   - (a) $\operatorname{Re}(\lambda_1)>0$: **unstable spiral** (spirals outwards).
+   - (b) $\operatorname{Re}(\lambda_1)<0$: **stable spiral** (spirals inwards).
+   - (c) $\operatorname{Re}(\lambda_1)=0$: **centre**. $\mathbf Y(t)$ is periodic, giving closed elliptical trajectories.
+
+   *Direction of rotation:* determine $\dot{\mathbf Y}$ at one point. If $\dot y_2>0$ at $\mathbf Y=\begin{pmatrix}1\\0\end{pmatrix}$, the rotation is anticlockwise.
 
 ```tikz
 \usepackage{tikz}
@@ -366,3 +374,107 @@ where $C$ is a complex constant and c.c. denotes the complex conjugate of the fi
 
 > [!note] Explanation
 > In the saddle, $A\mathbf v_1e^{\lambda_1t}$ grows and $B\mathbf v_2e^{\lambda_2t}$ decays, so trajectories bend away from $\mathbf v_2$ towards $\mathbf v_1$: hyperbola-like curves. In an unstable node both terms grow. Near $\mathbf 0$ (as $t\to-\infty$) the slower term $e^{\lambda_2t}$ dominates, and far away (as $t\to+\infty$) the faster one $e^{\lambda_1t}$ does. In a stable node both terms decay, and the times are reversed. Trajectories approach $\mathbf 0$ as $t\to+\infty$, where the slower-decaying $e^{\lambda_2t}$ dominates, so they still come in tangent to $\mathbf v_2$. Far away, as $t\to-\infty$, $e^{\lambda_1t}$ dominates.
+
+```tikz
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}[>=latex,scale=0.8]
+  \foreach \s/\lab in {0/{unstable spiral},4.2/{stable spiral},8.4/{centre}} {
+    \draw[->] (\s-1.6,0) -- (\s+1.7,0) node[right] {\small$y_1$};
+    \draw[->] (\s,-1.6) -- (\s,1.7) node[above] {\small$y_2$};
+    \node at (\s,-2.1) {\small\lab};
+  }
+  \draw[blue,thick,domain=0:4.6*pi,samples=200,->] plot ({0.08*exp(0.2*\x)*cos(\x r)},{0.08*exp(0.2*\x)*sin(\x r)});
+  \begin{scope}[xshift=4.2cm]
+  \draw[blue,thick,domain=0:4.6*pi,samples=200,->] plot ({0.08*exp(0.2*(4.6*pi-\x))*cos(\x r)},{0.08*exp(0.2*(4.6*pi-\x))*sin(\x r)});
+  \end{scope}
+  \begin{scope}[xshift=8.4cm]
+  \draw[blue,thick] (0,0) ellipse (0.5 and 0.8); \draw[blue,thick] (0,0) ellipse (1.0 and 1.4);
+  \draw[blue,thick,->] (0.5,-0.05) -- (0.5,0.05); \draw[blue,thick,->] (1.0,-0.05) -- (1.0,0.05);
+  \end{scope}
+\end{tikzpicture}
+\end{document}
+```
+*Complex eigenvalues (anticlockwise case): trajectories spiral out when $\operatorname{Re}\lambda_1>0$, spiral in when $\operatorname{Re}\lambda_1<0$, and are closed ellipses when $\operatorname{Re}\lambda_1=0$.*
+
+> [!note] Explanation
+> $e^{i\operatorname{Im}(\lambda_1)t}$ makes the solution rotate, and $e^{\operatorname{Re}(\lambda_1)t}$ makes its size grow, decay or stay the same. At $\mathbf Y=(1,0)^{\mathsf T}$, the sign of $\dot y_2$ says whether the trajectory is moving up (anticlockwise) or down (clockwise) as it crosses the positive $y_1$-axis.
+
+## 5. Nonlinear dynamical systems
+
+**Aim:** use the techniques for linear systems to investigate the nature of equilibrium points in nonlinear systems. Consider an autonomous system of two nonlinear first-order ODEs
+$$\dot x=f(x,y),\qquad\dot y=g(x,y),\tag{$*$}$$
+where $f,g$ are general nonlinear functions of $x,y$ with no explicit $t$ dependence.
+
+### Definition — Equilibrium point
+
+An **equilibrium (fixed) point** $(x_0,y_0)$ of the system $(*)$ is a point at which $\dot x=0$ and $\dot y=0$:
+$$f(x_0,y_0)=0=g(x_0,y_0).$$
+Solve these simultaneously to determine the fixed points.
+
+### Linearisation about a fixed point
+
+Stability comes from perturbation analysis. Write
+$$(x(t),y(t))=(x_0+\xi(t),\,y_0+\eta(t))$$
+with $\xi,\eta$ small perturbations. Then
+$$\dot\xi=f(x_0+\xi,y_0+\eta)\approx\underbrace{f(x_0,y_0)}_{=0}+\xi\frac{\partial f}{\partial x}(x_0,y_0)+\eta\frac{\partial f}{\partial y}(x_0,y_0)+\cdots,$$
+and similarly $\dot\eta\approx\xi\frac{\partial g}{\partial x}(x_0,y_0)+\eta\frac{\partial g}{\partial y}(x_0,y_0)+\cdots$. So
+$$\begin{pmatrix}\dot\xi\\\dot\eta\end{pmatrix}=\underbrace{\begin{pmatrix}f_x&f_y\\g_x&g_y\end{pmatrix}}_{M\text{, evaluated at }(x_0,y_0)}\begin{pmatrix}\xi\\\eta\end{pmatrix}.$$
+This is a linear system of homogeneous ODEs, so the eigenvalues of $M$ determine the stability of the fixed points, as in [[#Classification of the fixed point|§4.2]]. This is reliable when no eigenvalue has zero real part (saddles, nodes and spirals). If an eigenvalue has zero real part, as for a centre, the nonlinear terms can change the behaviour, and higher-order analysis is needed.
+
+> [!note] Explanation
+> This is the [[#Taylor series for multivariate functions|multivariate Taylor expansion]] of $f$ and $g$ to first order. The constant terms vanish because $(x_0,y_0)$ is a fixed point. Why centres are delicate: $\dot x=-y+x(x^2+y^2)$, $\dot y=x+y(x^2+y^2)$ linearises at the origin to eigenvalues $\pm i$ (a centre), but in polar coordinates $\dot r=r^3>0$, so the origin is actually unstable.
+
+**Example (predator–prey model).** Prey $x(t)$, predators $y(t)$:
+$$\dot x=\alpha x-\beta x^2-\gamma xy,\qquad\dot y=\varepsilon xy-\delta y.$$
+For the prey: $\alpha x$ is the excess of births over natural deaths, $-\beta x^2$ is competition for scarce resources, and $-\gamma xy$ is prey killed by predators. For the predators: $\varepsilon xy$ is the birth rate (it increases as prey increases), and $-\delta y$ is the natural death rate. Here $\alpha,\beta,\gamma,\delta,\varepsilon$ are positive constants.
+
+Consider the specific case
+$$\dot x=8x-2x^2-2xy=f(x,y),\qquad\dot y=xy-y=g(x,y).$$
+Fixed points: $2x(4-x-y)=0$ and $y(x-1)=0$. Either $x=0$, and then $y=0$; or $4-y=x$, and then $y(3-y)=0$, giving $y=0,x=4$ or $y=3,x=1$. So the fixed points are $(0,0)$, $(1,3)$ and $(4,0)$. Here
+$$M=\begin{pmatrix}8-4x-2y&-2x\\y&x-1\end{pmatrix}.$$
+- $(0,0)$: $M=\begin{pmatrix}8&0\\0&-1\end{pmatrix}$, eigenvalues $8,-1$, eigenvectors $(1,0)^{\mathsf T},(0,1)^{\mathsf T}$: **saddle point**.
+- $(4,0)$: $M=\begin{pmatrix}-8&-8\\0&3\end{pmatrix}$, eigenvalues $-8,3$, eigenvectors $(1,0)^{\mathsf T},(8,-11)^{\mathsf T}$: **saddle point**.
+- $(1,3)$: $M=\begin{pmatrix}-2&-2\\3&0\end{pmatrix}$, eigenvalues $-1\pm i\sqrt5$ ($\operatorname{Re}\lambda<0$): **stable spiral**. At $(\xi,\eta)=(1,0)$, $(\dot\xi,\dot\eta)=(-2,3)$, so it turns anticlockwise.
+
+```tikz
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}[>=latex,xscale=1.3,yscale=1.0]
+  \draw[->] (-0.2,0) -- (5.4,0) node[right] {$x$};
+  \draw[->] (0,-0.2) -- (0,5.3) node[above] {$y$};
+  \node[below] at (1,0) {\small$1$}; \node[below] at (4,0) {\small$4$}; \node[left] at (0,3) {\small$3$};
+  \draw (1,0.06) -- (1,-0.06);
+  \fill[red] (0,0) circle (1.6pt); \fill[red] (4,0) circle (1.6pt); \fill[red] (1,3) circle (1.6pt);
+  \draw[blue,->] (0.15,0) -- (2.2,0); \draw[blue,->] (5.3,0) -- (4.5,0);
+  \draw[blue,->] (0,5.0) -- (0,4.0); \draw[blue,->] (0,2.2) -- (0,1.2);
+  \draw[blue,thick,->] plot[smooth] coordinates {(4.60,0.40) (3.90,0.59) (3.54,0.81) (3.26,1.08) (2.99,1.40) (2.70,1.75) (2.41,2.10) (2.12,2.45) (1.84,2.75) (1.60,3.00) (1.39,3.18) (1.22,3.30) (1.09,3.36) (0.99,3.37) (0.92,3.35) (0.87,3.30) (0.84,3.25) (0.83,3.18) (0.83,3.12) (0.85,3.06) (0.87,3.01) (0.90,2.97) (0.93,2.94) (0.96,2.92) (0.98,2.91) (1.01,2.91) (1.03,2.91)};
+  \draw[blue,thick,->] plot[smooth] coordinates {(0.30,1.00) (0.56,0.93) (0.98,0.91) (1.53,0.93) (2.05,1.03) (2.40,1.19) (2.53,1.42) (2.48,1.71) (2.32,2.02) (2.11,2.34) (1.88,2.64) (1.65,2.89) (1.45,3.09) (1.28,3.22) (1.14,3.31) (1.03,3.34)};
+  \draw[blue,thick,->] plot[smooth] coordinates {(2.50,4.50) (1.33,4.97) (0.81,5.00) (0.56,4.80) (0.42,4.52) (0.35,4.19) (0.32,3.87) (0.32,3.57) (0.34,3.29) (0.38,3.05) (0.45,2.84) (0.53,2.67) (0.65,2.54) (0.78,2.46) (0.93,2.42) (1.07,2.42) (1.19,2.45) (1.27,2.52) (1.31,2.61) (1.32,2.72) (1.29,2.82)};
+\end{tikzpicture}
+\end{document}
+```
+*Phase portrait for the predator–prey example, with trajectories computed numerically. Along the $x$-axis, prey alone grows towards $x=4$. Every trajectory with $x,y>0$ spirals anticlockwise into the stable spiral at $(1,3)$, where predators and prey coexist.*
+
+## 6. Partial differential equations (PDEs)
+
+PDEs are differential equations with multiple independent variables. We illustrate some ideas with wave equations.
+
+### 6.1 First-order wave equation
+
+Consider $\psi(x,t)$, with position $x$ and time $t$, satisfying
+$$\frac{\partial\psi}{\partial t}-c\frac{\partial\psi}{\partial x}=0,\tag{$*$}$$
+where $c$ is a constant with the dimensions of speed.
+
+### Method of characteristics
+
+How does $\psi$ vary along a path $x(t)$, i.e. how does $\psi(x(t),t)$ change? By the chain rule,
+$$\frac{d\psi}{dt}=\frac{\partial\psi}{\partial t}+\frac{dx}{dt}\frac{\partial\psi}{\partial x}=\frac{\partial\psi}{\partial x}\Big(c+\frac{dx}{dt}\Big)\qquad\text{using }(*).$$
+If we choose $x(t)$ such that $\frac{dx}{dt}=-c$, i.e.
+$$x(t)=x_0-ct,$$
+where $x_0$ is constant on the path and is used to label paths, then
+$$\frac{d\psi}{dt}=0\ \Rightarrow\ \psi=\text{const along the path}.$$
+The paths $x=x_0-ct$ are the **characteristics** of $(*)$.
+
+> [!note] Explanation
+> Since $\psi$ is constant along each characteristic, it depends only on the label $x_0=x+ct$, so $\psi(x,t)=F(x+ct)$ for some function $F$. Indeed $\partial_t F(x+ct)=cF'$ and $\partial_xF(x+ct)=F'$, so $(*)$ holds. The profile $F$ moves to the left with speed $c$.
