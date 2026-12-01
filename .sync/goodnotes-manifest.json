@@ -3629,14 +3629,19 @@
         "Example 4.7.4 eigenvectors and the 2D examples checked numerically; 3D ellipsoid sketch not redrawn.",
         "p.27: chi_A(t) = sum g t^i read as sum c_j t^j; p.28: chi_A(D) = diag(chi_A A_1, ...) read as diag(chi_A(lambda_1), ...).",
         "p.31: c' = c - d1^2/(9 lambda) read as d1^2/(4 lambda) (completing the square); rank-1 case d2 = 0 taken with lambda > 0.",
-        "p.29 example checked numerically (Q^{-1}AP)."
+        "p.29 example checked numerically (Q^{-1}AP).",
+        "pp.32-36 (4.10.3-4.11.3) added; p.32 re-read (its hash changed when pages were appended).",
+        "p.33: polar form r = 1/(1+e cos theta) written with the semi-latus rectum, r = l/(1+e cos theta) (matches p.34 and the lecturer's notes).",
+        "Lecturer's typeset Chapter 4 used to complete the note: proofs of Prop 4.3.3 and the spectral theorem, Examples 4.1.5-4.1.6, 4.3.7, 4.4.5, 4.5.3, 4.6.4, 4.8.2, 4.9.3-4.9.4, 4.10.1, Remark 4.4.6, 4.7.4, 4.8.2-4.8.3, 4.10.4-4.10.5 and 4.11.4; headings numbered as in those notes.",
+        "Hyperbola semi-latus rectum a(e^2-1) = b^2/a (the typeset table's exponent was lost in extraction; the handwritten p.34 has e^2).",
+        "Change-of-basis, Lorentz and cofactor examples from the lecturer's notes checked by hand or numerically."
       ],
       "unresolved_todos": [],
-      "diagram_note": "TikZ: ellipse/hyperbola (p.25); change-of-basis square (p.29); rank-2 conic table (p.31); rank-1 conics (pp.31-32).",
-      "observed_source_modified_timestamp": "2026-11-29T11:29:02.459Z",
-      "processed_source_modified_timestamp": "2026-11-29T11:29:02.459Z",
-      "total_page_count": 32,
-      "visually_inspected_pages": "pp.27-32 (2026-11-29); pp.1-26 matched baseline hashes",
+      "diagram_note": "TikZ: ellipse/hyperbola (p.25); change-of-basis square (p.29); rank-2 conic table (p.31); rank-1 conics (pp.31-32); standard conics with foci and the Minkowski hyperbolas (new).",
+      "observed_source_modified_timestamp": "2026-12-01T13:28:06.435Z",
+      "processed_source_modified_timestamp": "2026-12-01T13:28:06.435Z",
+      "total_page_count": 36,
+      "visually_inspected_pages": "pp.32-36 (2026-12-01); pp.1-31 matched baseline hashes (all viewed in earlier runs)",
       "page_hashes": [
         "ff554edab589601a361a",
         "f738cce5a36585915a88",
@@ -3669,11 +3674,15 @@
         "abf2d70a57d386bcf8f0",
         "e43ecdd236f1b989389d",
         "8e9ddf6c9ff48eee1165",
-        "b2ba79315ca1ed328a8f"
+        "47c743311db43953cd80",
+        "0e2c9d104be16a3c7d3e",
+        "2c9b8d7fa51f25cff35b",
+        "a16c90012f8b4e301561",
+        "370624ccb460aa3c5947"
       ],
-      "source_sha256": "675ca278a25a66051154966d280b2f49e883ba6c875594357cafebb9959246fb",
-      "source_size_bytes": 5942931,
-      "last_successful_processing_at": "2026-11-29",
+      "source_sha256": "554ce589be3b1cee3fcd0b92b7209cf05fcfefd5c7334d0919234ddb06539b92",
+      "source_size_bytes": 6809014,
+      "last_successful_processing_at": "2026-12-01T15:00:00Z",
       "status": "processed"
     },
     "1BP8s-umleZR5F0W7zdTZInHoTPxS-Vfh": {
@@ -3853,22 +3862,56 @@
       "source_size_bytes": 960153,
       "last_successful_processing_at": "2026-11-30",
       "status": "processed"
+    },
+    "1gzn1O662jUaayZ5RGokuqdEpsV7K_CeD": {
+      "drive_file_id": "1gzn1O662jUaayZ5RGokuqdEpsV7K_CeD",
+      "source_file_name": "Bonus Lecture.pdf",
+      "source_url": "https://drive.google.com/file/d/1gzn1O662jUaayZ5RGokuqdEpsV7K_CeD/view?usp=drivesdk",
+      "drive_folder_path": "GoodNotes/Part IA/Numbers and Sets",
+      "markdown_paths": [
+        "Part IA/Numbers and Sets/Lecture Notes/Numbers and Sets - Bonus Lecture Distribution of Primes.md",
+        "Concepts/Divisibility and Prime Numbers.md"
+      ],
+      "material_type": "lecture notes",
+      "course": "Part IA Numbers and Sets",
+      "classification": "study_material",
+      "normalizations": [
+        "p.2: the induction step holds for k >= 5, so the base cases are checked for k <= 5 (source: k <= 4); pi(32) = 11 <= 19.2 added.",
+        "p.4: last inequality labelled 'monotonicity' holds for x sufficiently large; stated so.",
+        "Explanation callouts added for the prime-product bound, v_p(N) <= k-1 and the final rearrangement."
+      ],
+      "unresolved_todos": [],
+      "diagram_note": "No diagrams.",
+      "observed_source_modified_timestamp": "2026-12-01T13:27:28.456Z",
+      "processed_source_modified_timestamp": "2026-12-01T13:27:28.456Z",
+      "total_page_count": 4,
+      "visually_inspected_pages": "pp.1-4 (2026-12-01)",
+      "page_hashes": [
+        "ae373ac548025cedd94b",
+        "e39befccb15a79060f23",
+        "b0894668a6f74d71cda8",
+        "d974e52574edb4c2923e"
+      ],
+      "source_sha256": "ad63f7844c94886e5977a035acda72964ca8416f1fb90e3dc8831cb0db49b8b1",
+      "source_size_bytes": 778362,
+      "last_successful_processing_at": "2026-12-01T15:00:00Z",
+      "status": "processed"
     }
   },
   "attachment_policy": "Commit Markdown notes and required sync metadata only. Embed TikZ source as text in the notes; PDF/image rendering, compiled diagrams and preview assets remain outside the repository. Drive links supplement the actual drawings.",
   "transcription_policy": "Produce clean mathematical notes. Correct obvious typos, variable-name inconsistencies, missing brackets or exponents, and harmless shorthand when the intended meaning is clear from the visually inspected source and mathematical context. Make routine algebra or immediate implicit steps explicit where helpful. Reserve TODOs for substantive mathematical errors, essential logical gaps, genuinely unresolved meaning, or truly unfinished work. Do not invent a new proof or solve an unfinished problem. Keep source traceability and record normalization summaries in the manifest rather than cluttering notes with minor correction flags.",
   "last_run": {
-    "date": "2026-11-30",
-    "completed_at": "2026-11-30T19:00:00Z",
-    "scope": "Normal sync; Example sheets skipped by default.",
-    "new_source_count": 0,
-    "modified_source_count": 2,
+    "date": "2026-12-01",
+    "completed_at": "2026-12-01T15:00:00Z",
+    "scope": "Final-version pass for V&M and N&S: Drive sync of changed files plus gap-filling from the lecturer's typeset V&M notes; example sheets skipped.",
+    "new_source_count": 1,
+    "modified_source_count": 1,
     "processed_source_count": 2,
     "pending_source_count": 0,
-    "reading_method": "Drive connector (no service-account key in container): changed-file search since the last run; downloads matched Drive sizes. pagediff.py selected Groups Ch.9 pp.1-4 and DE Ch.6 pp.14-20.",
-    "visually_inspected_page_count": 11,
+    "reading_method": "Drive connector: changed-file search since 2026-11-30T17:09:21Z (Groups Ch.9 unchanged since processing). pagediff.py selected V&M Ch.4 pp.32-36; Bonus Lecture new (4 pp). Lecturer notes read as extracted text.",
+    "visually_inspected_page_count": 9,
     "pending": [],
-    "commit_message": "notes: process Goodnotes files from 2026-11-30"
+    "commit_message": "notes: finalise V&M and N&S notes from 2026-12-01"
   },
   "diagram_policy": "Use actual TikZ drawings in fenced tikz Markdown blocks for the user’s installed Obsidian TikZJax plugin. Preserve source layout, connected paths, geometry, labels, directions and colours; do not substitute MathJax arrow arrays or automatic Mermaid layouts for mathematical drawings. Compile and visually check temporary output where supported. Commit no binary attachments; preserve incomplete work and record genuine unresolved content.",
   "inventory_file_count": 10,
@@ -4956,5 +4999,35 @@
       "example_calculations": "passed",
       "diff_check": "passed"
     }
+  },
+  "lecturer_notes": {
+    "note": "Typeset lecturer notes uploaded by the user on 2026-12-01 (not in Drive); used to fill gaps in the V&M chapter notes. Pages cited as LN n.",
+    "sources": [
+      {
+        "file": "Chapter_1_Complex_numbers.pdf",
+        "pages": 14,
+        "note": "Vectors and Matrices - Chapter 1 Complex Numbers.md",
+        "added": "numbering; power series aside; negative scaling and reciprocal map; extended complex plane aside"
+      },
+      {
+        "file": "Chapter_2._Vectors.pdf",
+        "pages": 27,
+        "note": "Vectors and Matrices - Chapter 2 Vectors.md",
+        "added": "numbering; Remark 2.2.4; epsilon-identity proof, Remark 2.7.4, Exercises 2.7.5, 2.7.7; function-space axioms; general 2D basis coordinates"
+      },
+      {
+        "file": "Chapter_3.pdf",
+        "pages": 38,
+        "note": "Vectors and Matrices - Chapter 3 Matrices.md",
+        "added": "numbering; Example 3.2.1, rows/columns/kernel; projections, diagonal dilations, general shears, inverses; Examples 3.4.1, 3.4.3, 3.5.4, 3.5.5; Cramer for singular A; summary items 5-9"
+      },
+      {
+        "file": "Chapter_4.pdf",
+        "pages": 35,
+        "note": "Vectors and Matrices - Chapter 4 Eigenvalues and Eigenvectors.md",
+        "added": "see the Ch.4 record normalizations"
+      }
+    ],
+    "reading_method": "Text extracted with pdftotext (genuine typeset text, not OCR) and compared section by section with the notes."
   }
 }

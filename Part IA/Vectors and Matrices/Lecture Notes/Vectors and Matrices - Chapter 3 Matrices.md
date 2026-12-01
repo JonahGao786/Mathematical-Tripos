@@ -7,22 +7,24 @@ source_file: Ch.3 Matrices.pdf
 drive_file_id: 1iIWxXJono_3nn6eHinzhBzxxu_rR9iYA
 source_url: https://drive.google.com/file/d/1iIWxXJono_3nn6eHinzhBzxxu_rR9iYA/view
 source_pages: 48
+lecturer_notes: typeset Chapter 3 (LN)
 tags: [lecture, vectors-and-matrices]
 ---
 
 # Vectors and Matrices — Chapter 3: Matrices
 
 > [!abstract] Overview
-> Linear maps between vector spaces, their image and kernel, the rank–nullity theorem, how a choice of bases represents a linear map by a matrix, the standard geometric maps (rotations, reflections, dilations, shears) as matrices, matrix algebra (products, inverses, transpose, adjoint, trace), orthogonal and unitary matrices, and determinants: 2D and 3D, permutations and their sign, alternating forms, the general (Leibniz) formula with its properties, volume scaling, minors, cofactors, Laplace expansion and the adjugate; then systems of linear equations: the $2\times2$ case with Cramer's rule, the general solution $\mathbf x_0+\ker A$ with the rank test for consistency, square and rectangular systems, Cramer's rule in general, the computational cost of determinants, the geometry of $3\times3$ systems, Gaussian elimination, and a summary of how the chapter fits together. Throughout, the scalar field $\mathbb F$ is $\mathbb R$ or $\mathbb C$.
+> Linear maps between vector spaces, their image and kernel, the rank–nullity theorem, how a choice of bases represents a linear map by a matrix, the standard geometric maps (rotations, reflections, projections, dilations, shears) as matrices, matrix algebra (products, inverses, transpose, adjoint, trace), orthogonal and unitary matrices, and determinants: 2D and 3D, permutations and their sign, alternating forms, the general (Leibniz) formula with its properties, volume scaling, minors, cofactors, Laplace expansion and the adjugate; then systems of linear equations: the $2\times2$ case with Cramer's rule, the general solution $\mathbf x_0+\ker A$ with the rank test for consistency, square and rectangular systems, Cramer's rule in general, the computational cost of determinants, the geometry of $3\times3$ systems, Gaussian elimination, and a summary of how the chapter fits together. Throughout, the scalar field $\mathbb F$ is $\mathbb R$ or $\mathbb C$.
 > Prerequisite: [[Vectors and Matrices - Chapter 2 Vectors]] (bases, dimension).
+> Page numbers refer to the handwritten notes; "LN" pages refer to the lecturer's typeset notes for this chapter, which were used to complete this note.
 
 ## Results index
 
 | Result | Statement in brief | Page |
 | --- | --- | --- |
-| [[#Definition — Linear map]] | $T(\lambda\mathbf x+\mu\mathbf y)=\lambda T\mathbf x+\mu T\mathbf y$ | 1 |
-| [[#Definition — Image, kernel, rank and nullity]] | $\operatorname{Im}T$, $\ker T$; injective $\iff\ker T=\{\mathbf 0\}$ | 1 |
-| [[#Theorem — Rank-nullity theorem]] | $\operatorname{rank}T+\operatorname{null}T=\dim V$ | 2 |
+| [[#Definition 3.1.1 — Linear map]] | $T(\lambda\mathbf x+\mu\mathbf y)=\lambda T\mathbf x+\mu T\mathbf y$ | 1 |
+| [[#Definition 3.1.2 — Image, kernel, rank and nullity]] | $\operatorname{Im}T$, $\ker T$; injective $\iff\ker T=\{\mathbf 0\}$ | 1 |
+| [[#Theorem 3.1.3 — Rank-nullity theorem]] | $\operatorname{rank}T+\operatorname{null}T=\dim V$ | 2 |
 | [[#Basic examples]] | zero map, identity, $(x_1,x_2)\mapsto x_1\mathbf v_1+x_2\mathbf v_2$ | 3 |
 | [[#Linear combinations and composition]] | $\alpha T+\beta S$, $S\circ T$ linear; $\dim\mathcal L(V,W)=\dim V\dim W$ | 3 |
 | [[#Definition — Matrix of a linear map]] | $T(\mathbf e_j)=\sum_iM_{ij}\mathbf f_i$; $[T\mathbf x]_C=M[\mathbf x]_B$ | 4–5 |
@@ -38,18 +40,18 @@ tags: [lecture, vectors-and-matrices]
 | [[#Definition — Complex conjugate and adjoint]] | $M^\dagger=\overline M^{\mathsf T}$; $(MN)^\dagger=N^\dagger M^\dagger$ | 14 |
 | [[#Definition — Symmetric and antisymmetric matrices]] | $M=\frac12(M+M^{\mathsf T})+\frac12(M-M^{\mathsf T})$ | 14 |
 | [[#Definition — Hermitian and anti-Hermitian matrices]] | $M=\frac12(M+M^\dagger)+\frac12(M-M^\dagger)$ | 14 |
-| [[#Antisymmetric matrices in 3D]] | $A_{ij}=\varepsilon_{ijk}a_k$, $A\mathbf x=\mathbf x\times\mathbf a$ | 15 |
+| [[#Example 3.3.1 — Antisymmetric matrices in 3D]] | $A_{ij}=\varepsilon_{ijk}a_k$, $A\mathbf x=\mathbf x\times\mathbf a$ | 15 |
 | [[#Definition — Trace]] | $\operatorname{tr}M=\sum_iM_{ii}$; linear, cyclic | 15–16 |
 | [[#Separating the trace]] | $M=S_0+\frac{\operatorname{tr}M}nI_n+A$ | 16 |
 | [[#Definition — Orthogonal and unitary matrices]] | $Q^{\mathsf T}Q=I$, $U^\dagger U=I$; preserve inner products | 16–17 |
-| [[#Proposition — Orthogonal matrices in 2D]] | every real $2\times2$ orthogonal matrix is $R(\theta)$ or $H(\theta/2)$ | 17–18 |
+| [[#Proposition 3.3.2 — Orthogonal matrices in 2D]] | every real $2\times2$ orthogonal matrix is $R(\theta)$ or $H(\theta/2)$ | 17–18 |
 | [[#Definition — Determinant in 2D]] | $\det M=ad-bc$; $M^{-1}=\frac1{\det M}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$ | 19 |
 | [[#Definition — Determinant in 3D]] | $\det(\mathbf a,\mathbf b,\mathbf c)=\mathbf a\cdot(\mathbf b\times\mathbf c)$; Sarrus' rule | 19 |
 | [[#Definition — Permutation and sign]] | $S_n$, $\operatorname{sgn}(p)=(-1)^{N(p)}$ | 20 |
 | [[#Disjoint cycle decomposition]] | cycles; $\operatorname{sgn}(p)=(-1)^{n-c}$; $\operatorname{sgn}(p\sigma)=\operatorname{sgn}p\operatorname{sgn}\sigma$ | 20–21 |
 | [[#Definition — Alternating symbol]] | $\varepsilon_{i_1\cdots i_n}$ generalises $\varepsilon_{ijk}$ | 21 |
 | [[#Definition — Alternating n-linear form]] | unique $w$ with $w(\mathbf e_1,\dots,\mathbf e_n)=1$; $[\mathbf v_1,\dots,\mathbf v_n]=\det(\mathbf v_1\cdots\mathbf v_n)$ | 21–22 |
-| [[#Proposition — Alternating forms and linear independence]] | $[\mathbf v_1,\dots,\mathbf v_n]\ne0\iff$ independent | 22–24 |
+| [[#Proposition 3.4.2 — Alternating forms and linear independence]] | $[\mathbf v_1,\dots,\mathbf v_n]\ne0\iff$ independent | 22–24 |
 | [[#Leibniz's formula]] | $\det M=\sum_{p\in S_n}\operatorname{sgn}(p)\prod_iM_{ip(i)}$ | 24 |
 | [[#Properties of the determinant]] | multilinear, alternating, $\det(\lambda M)=\lambda^n\det M$, $\det M^{\mathsf T}=\det M$, $\det(MN)=\det M\det N$ | 24–25 |
 | [[#Invertibility and special matrices]] | $\det M\ne0\iff$ invertible; $\det M^{-1}=\frac1{\det M}$; triangular; $\det Q=\pm1$, $\lvert\det U\rvert=1$ | 26–27 |
@@ -59,17 +61,17 @@ tags: [lecture, vectors-and-matrices]
 | [[#Laplace expansion]] | $\det M=\sum_kM_{ik}C_{ik}=\sum_kM_{kj}C_{kj}$ | 30 |
 | [[#Cofactor identities]] | $\sum_kM_{ik}C_{jk}=\delta_{ij}\det M$; why the sign $(-1)^{i+j}$ | 30–31 |
 | [[#Definition — Adjugate]] | $\tilde MM=(\det M)I$, $M^{-1}=\tilde M/\det M$; $\operatorname{adj}M=C^{\mathsf T}$ | 31–32 |
-| [[#Example — det of A(a)]] | $\det A(a)=(a-1)^2(a+2)$ by row and column operations | 32 |
+| [[#Example 3.4.4 — det of A(a)]] | $\det A(a)=(a-1)^2(a+2)$ by row and column operations | 32 |
 | [[#Solving 2×2 systems and Cramer's rule]] | $x_i=\frac{\det A_i(\mathbf b)}{\det A}$ when $\det A\ne0$ | 33–35 |
 | [[#2×2 systems with det A = 0]] | no solution or infinitely many; homogeneous case | 35–36 |
 | [[#General solution of A x = b]] | $\mathbf x_0+\ker A$; consistent $\iff\operatorname{rank}[A\mid\mathbf b]=\operatorname{rank}A$ | 36–38 |
 | [[#Square and rectangular systems]] | cases $m=n$, $n<m$, $n>m$ by rank and $\mathbf b\in\operatorname{Im}A$; solution set of dimension $n-r$ | 39–42 |
-| [[#Theorem — Cramer's rule]] | $\det A\ne0\Rightarrow x_i=\frac{\det A_i(\mathbf b)}{\det A}$; $\mathbf x=\frac{(\operatorname{adj}A)\mathbf b}{\det A}$ | 42–43 |
+| [[#Theorem 3.5.3 — Cramer's rule]] | $\det A\ne0\Rightarrow x_i=\frac{\det A_i(\mathbf b)}{\det A}$; $\mathbf x=\frac{(\operatorname{adj}A)\mathbf b}{\det A}$ | 42–43 |
 | [[#Computational cost]] | Laplace expansion $O(n!)$, adjugate $O(n\cdot n!)$, Gaussian elimination $O(n^3)$ | 43–44 |
 | [[#Geometric interpretation in R3]] | rank $3,2,1,0$: point, line, plane, $\mathbb R^3$ | 44 |
 | [[#Gaussian elimination]] | row operations preserve solutions; row-echelon form; pivots; $O(n^3)$ | 45–46 |
 | [[#Separating pivot and free variables]] | $U\mathbf y_p=\mathbf d_p-B\mathbf y_f$; consistency $\mathbf d_0=\mathbf 0$ | 46–47 |
-| [[#Proposition — Row rank equals column rank]] | $\operatorname{rank}A^{\mathsf T}=\operatorname{rank}A$ | 47 |
+| [[#Proposition 3.5.6 — Row rank equals column rank]] | $\operatorname{rank}A^{\mathsf T}=\operatorname{rank}A$ | 47 |
 | [[#Determinants by elimination]] | $\det A=(-1)^s\prod E_{ii}$; $=(-1)^sp_1\cdots p_n$ if full rank, else $0$ | 47 |
 | [[#Summary — how the ideas fit together]] | linear map $\leftrightarrow$ matrix $\leftrightarrow$ linear system | 47–48 |
 
@@ -77,13 +79,13 @@ tags: [lecture, vectors-and-matrices]
 
 Let $V,W$ be vector spaces over the same field $\mathbb F$.
 
-### Definition — Linear map
+### Definition 3.1.1 — Linear map
 
 A map $T:V\to W$ is **linear** if
 $$T(\lambda\mathbf x+\mu\mathbf y)=\lambda T(\mathbf x)+\mu T(\mathbf y)\qquad\text{for all }\mathbf x,\mathbf y\in V,\ \lambda,\mu\in\mathbb F.$$
 In particular $T(\mathbf 0)=\mathbf 0$.
 
-### Definition — Image, kernel, rank and nullity
+### Definition 3.1.2 — Image, kernel, rank and nullity
 
 For a linear map $T:V\to W$, the **image** and **kernel** are
 $$\operatorname{Im}T:=\{T(\mathbf x):\mathbf x\in V\}\subseteq W,\qquad\ker T:=\{\mathbf x\in V:T(\mathbf x)=\mathbf 0\}\subseteq V.$$
@@ -91,7 +93,7 @@ Both are vector subspaces. The **rank** and **nullity** are
 $$\operatorname{rank}T:=\dim(\operatorname{Im}T),\qquad\operatorname{null}T:=\dim(\ker T).$$
 A linear map is **injective** iff $\ker T=\{\mathbf 0\}$, and **surjective** iff $\operatorname{Im}T=W$. It is an **isomorphism** when it is both injective and surjective.
 
-### Theorem — Rank-nullity theorem
+### Theorem 3.1.3 — Rank-nullity theorem
 
 If $T:V\to W$ is linear and $\dim V=n$, then $\operatorname{rank}T+\operatorname{null}T=n$.
 
@@ -141,6 +143,18 @@ T(\mathbf x)&=T\Big(\sum_jx_j\mathbf e_j\Big)\\
 &=\sum_i\Big(\sum_jM_{ij}x_j\Big)\mathbf f_i,
 \end{aligned}\qquad\text{i.e.}\qquad[T(\mathbf x)]_C=M[\mathbf x]_B.$$
 Thus every linear map is represented by a matrix once bases are chosen, and every matrix defines a linear map between coordinate spaces. When working in $\mathbb F^n$ and $\mathbb F^m$ with their standard bases, we identify vectors with their coordinate columns and write $T(\mathbf x)=M\mathbf x$. The image, kernel and rank of a matrix refer to those of its associated linear map.
+
+**Columns, rows, image and kernel.** Write $\mathbf R_i=(M_{i1},\dots,M_{in})$ for the $i$th row and $\mathbf C_j=(M_{1j},\dots,M_{mj})^{\mathsf T}$ for the $j$th column, so $(\mathbf R_i)_j=M_{ij}=(\mathbf C_j)_i$. Since $M\mathbf e_j=\mathbf C_j$,
+$$M\mathbf x=\sum_{j=1}^nx_j\mathbf C_j,\qquad\operatorname{Im}M=\operatorname{span}\{\mathbf C_1,\dots,\mathbf C_n\},$$
+so the rank is the number of linearly independent columns. For a real matrix, $(M\mathbf x)_i=\mathbf R_i\cdot\mathbf x$, so
+$$\ker M=\{\mathbf x\in\mathbb R^n:\mathbf R_i\cdot\mathbf x=0\text{ for every }i\}:$$
+the kernel consists of the vectors perpendicular to every row. (For complex matrices the equations $\sum_jM_{ij}x_j=0$ still describe the kernel, but reading them as Hermitian inner products needs conjugated rows.)
+
+**Example 3.2.1.** For the map $\mathbb R^3\to\mathbb R^3$ with
+$$M=\begin{pmatrix}3&1&5\\-1&0&-2\\2&1&3\end{pmatrix},$$
+the third column is $2\mathbf C_1-\mathbf C_2$ and the first two columns are independent, so
+$$\operatorname{Im}M=\operatorname{span}\{(3,-1,2)^{\mathsf T},(1,0,1)^{\mathsf T}\},\qquad\operatorname{rank}M=2.$$
+The relation $2\mathbf C_1-\mathbf C_2-\mathbf C_3=\mathbf 0$ puts $(2,-1,-1)^{\mathsf T}$ in the kernel, and rank–nullity gives $\dim\ker M=3-2=1$, so $\ker M=\operatorname{span}\{(2,-1,-1)^{\mathsf T}\}$. Equivalently, this vector is $\mathbf R_2\times\mathbf R_3$; it is perpendicular to all three rows because $\mathbf R_1=\mathbf R_3-\mathbf R_2$.
 
 ### Rotations in the plane
 
@@ -303,6 +317,10 @@ $$\mathbf x'=\mathbf x-2(\mathbf n\cdot\mathbf x)\mathbf n,\qquad\text{i.e.}\qqu
 ```
 *Reflection in a plane with unit normal $\mathbf n$: the component of $\mathbf x$ along $\mathbf n$ is reversed.*
 
+**Orthogonal projections.** The orthogonal projection onto the plane through the origin with unit normal $\mathbf n$ removes the normal component:
+$$P\mathbf x=\mathbf x-(\mathbf n\cdot\mathbf x)\mathbf n,\qquad P=I-\mathbf n\mathbf n^{\mathsf T},\qquad P_{ij}=\delta_{ij}-n_in_j.$$
+It fixes every vector in the plane and sends $\mathbf n$ to $\mathbf 0$, so $\operatorname{Im}P=\{\mathbf x:\mathbf n\cdot\mathbf x=0\}$ and $\ker P=\operatorname{span}\{\mathbf n\}$. Projecting twice changes nothing, $P^2=P$, and the reflection in the same plane is $H=2P-I$.
+
 **Dilations.** Dilation along the $x_1$-axis by a factor $\lambda>0$:
 $$\begin{pmatrix}x_1'\\x_2'\\x_3'\end{pmatrix}=\begin{pmatrix}\lambda&0&0\\0&1&0\\0&0&1\end{pmatrix}\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}.$$
 
@@ -329,6 +347,8 @@ $$\begin{pmatrix}x_1'\\x_2'\\x_3'\end{pmatrix}=\begin{pmatrix}\lambda&0&0\\0&1&0
 \end{document}
 ```
 *Dilation along the $x_1$-axis by a factor $\lambda$: the unit cube (grey) becomes a box stretched along $x_1$ (red), unchanged in $x_2,x_3$.*
+
+More generally, independent scalings of the three coordinate directions have the diagonal matrix $D=\operatorname{diag}(\alpha,\beta,\gamma)$, $D\mathbf x=(\alpha x_1,\beta x_2,\gamma x_3)^{\mathsf T}$. A negative factor also reverses that direction, and a zero factor collapses it.
 
 **Shears.** Shear parallel to the $x_1$-axis:
 $$x_1'=x_1+\alpha x_2,\qquad x_2'=x_2,\qquad x_3'=x_3,$$
@@ -359,6 +379,10 @@ $$S=\begin{pmatrix}1&\alpha&0\\0&1&0\\0&0&1\end{pmatrix},\qquad\alpha\in\mathbb 
 \end{document}
 ```
 *Shear parallel to the $x_1$-axis, $x_1'=x_1+\alpha x_2$ (here $\alpha=1$): the face $x_2=0$ stays fixed while the face $x_2=1$ slides by $\alpha$ along $x_1$; the unit cube (grey) becomes a slanted box (red).*
+
+**General shears.** For perpendicular unit vectors $\mathbf a,\mathbf b$ and $\lambda\in\mathbb R$,
+$$S(\lambda)\mathbf x=\mathbf x+\lambda(\mathbf b\cdot\mathbf x)\mathbf a,\qquad S(\lambda)=I+\lambda\mathbf a\mathbf b^{\mathsf T},\qquad S(\lambda)_{ij}=\delta_{ij}+\lambda a_ib_j.$$
+Every vector perpendicular to $\mathbf b$ is fixed, while $S(\lambda)\mathbf b=\mathbf b+\lambda\mathbf a$: the displacement is parallel to $\mathbf a$ and proportional to the signed distance from the plane perpendicular to $\mathbf b$. The example above is $\mathbf a=\mathbf e_1$, $\mathbf b=\mathbf e_2$, $\lambda=\alpha$.
 
 ## 3.3 Matrices in general
 
@@ -465,6 +489,9 @@ $$(MN)^{-1}=N^{-1}M^{-1},\qquad(M^{-1})^{-1}=M,\qquad(M^k)^{-1}=(M^{-1})^k\ \ (k
 2. Shear $S(\lambda)$: $S(\lambda)^{-1}=S(-\lambda)$.
 3. Reflection $H$: $H^{-1}=H$.
 
+> [!note] Explanation
+> The first two undo a rotation and repeat a reflection. For the shear, $\mathbf a\perp\mathbf b$ gives $(\mathbf a\mathbf b^{\mathsf T})^2=\mathbf a(\mathbf b^{\mathsf T}\mathbf a)\mathbf b^{\mathsf T}=0$, so $(I+\lambda\mathbf a\mathbf b^{\mathsf T})(I-\lambda\mathbf a\mathbf b^{\mathsf T})=I$. Also, for a square matrix a one-sided inverse is enough: by rank–nullity, injective and surjective are then equivalent.
+
 ### 3.3.3 Transpose, conjugate and adjoint
 
 ### Definition — Transpose
@@ -523,7 +550,7 @@ A complex square matrix $M$ is **Hermitian** if $M^\dagger=M$, and **anti-Hermit
 $M$ has a unique decomposition
 $$M=H+K,\qquad H=\tfrac12(M+M^\dagger)\ \text{(Hermitian)},\qquad K=\tfrac12(M-M^\dagger)\ \text{(anti-Hermitian)}.$$
 
-### Antisymmetric matrices in 3D
+### Example 3.3.1 — Antisymmetric matrices in 3D
 
 **Examples.** For $\mathbf a=(a_1,a_2,a_3)^{\mathsf T}$, let
 $$A=\begin{pmatrix}0&a_3&-a_2\\-a_3&0&a_1\\a_2&-a_1&0\end{pmatrix}.$$
@@ -584,7 +611,7 @@ $$\begin{aligned}
 \iff\ &UU^\dagger=I.
 \end{aligned}$$
 
-### Proposition — Orthogonal matrices in 2D
+### Proposition 3.3.2 — Orthogonal matrices in 2D
 
 Every real $2\times2$ orthogonal matrix is either a **rotation** about the origin or a **reflection** in a line through the origin.
 
@@ -709,7 +736,7 @@ $$[\mathbf v_1,\dots,\mathbf v_n]:=w(\mathbf v_1,\dots,\mathbf v_n)=\sum_{i_1,\d
 More generally, if $\mathbf v_j=\sum_{i=1}^nV_{ij}\mathbf e_i$ and $M:=(V_{ij})$ is the matrix with the $\mathbf v_j$ as columns, then
 $$w(\mathbf v_1,\dots,\mathbf v_n)=(\det M)\,w(\mathbf e_1,\dots,\mathbf e_n).$$
 
-### Proposition — Alternating forms and linear independence
+### Proposition 3.4.2 — Alternating forms and linear independence
 
 $$[\mathbf v_1,\dots,\mathbf v_n]\ne0\iff\mathbf v_1,\dots,\mathbf v_n\text{ are linearly independent.}$$
 
@@ -826,6 +853,10 @@ $$\begin{aligned}
 &=M_{11}\det\begin{pmatrix}M_{22}&M_{23}\\M_{32}&M_{33}\end{pmatrix}-M_{12}\det\begin{pmatrix}M_{21}&M_{23}\\M_{31}&M_{33}\end{pmatrix}+M_{13}\det\begin{pmatrix}M_{21}&M_{22}\\M_{31}&M_{32}\end{pmatrix}.
 \end{aligned}$$
 
+**Example 3.4.3.** For $M=\begin{pmatrix}1&2&0\\0&3&1\\1&0&2\end{pmatrix}$, the first-row minors are $\begin{vmatrix}3&1\\0&2\end{vmatrix}=6$, $\begin{vmatrix}0&1\\1&2\end{vmatrix}=-1$, $\begin{vmatrix}0&3\\1&0\end{vmatrix}=-3$, so the cofactors are $C_{11}=6$, $C_{12}=1$, $C_{13}=-3$ and
+$$\det M=1(6)+2(1)+0(-3)=8.$$
+Since $M_{13}=0$, the last minor was not actually needed.
+
 ### Cofactor identities
 
 $$\sum_kM_{ik}C_{jk}=\delta_{ij}\det M,\qquad\sum_kC_{ki}M_{kj}=\delta_{ij}\det M.$$
@@ -875,6 +906,12 @@ $$(\tilde MM)_{ij}=\delta_{ij}\det M\iff\tilde MM=(\det M)I.$$
 If $\det M\ne0$ ($M$ invertible),
 $$M^{-1}=\frac{\tilde M}{\det M}.$$
 
+**Example 3.4.1 (a determinant and inverse from the columns).** For
+$$M=\begin{pmatrix}1&3&0\\0&-1&2\\4&1&-1\end{pmatrix}:\qquad\mathbf C_2\times\mathbf C_3=\begin{pmatrix}-1\\3\\6\end{pmatrix},\quad\mathbf C_3\times\mathbf C_1=\begin{pmatrix}8\\-1\\-2\end{pmatrix},\quad\mathbf C_1\times\mathbf C_2=\begin{pmatrix}4\\11\\-1\end{pmatrix}.$$
+Then $\det M=\mathbf C_1\cdot(\mathbf C_2\times\mathbf C_3)=-1+0+24=23$, and the cross products become the rows of $\tilde M$:
+$$\tilde M=\begin{pmatrix}-1&3&6\\8&-1&-2\\4&11&-1\end{pmatrix},\qquad\tilde MM=23I,\qquad M^{-1}=\frac1{23}\begin{pmatrix}-1&3&6\\8&-1&-2\\4&11&-1\end{pmatrix}.$$
+Geometrically, $M$ multiplies volumes by $23$ and preserves orientation.
+
 **General $n$.** The adjugate of $M$ of size $n\times n$ is the transpose of the **cofactor matrix**:
 $$\operatorname{adj}M:=C^{\mathsf T},\qquad C=\begin{pmatrix}C_{11}&\cdots&C_{1n}\\\vdots&&\vdots\\C_{n1}&\cdots&C_{nn}\end{pmatrix},$$
 with
@@ -887,7 +924,7 @@ $$M^{-1}=\frac{\operatorname{adj}M}{\det M}.$$
 > [!note] Explanation
 > $(M\operatorname{adj}M)_{ij}=\sum_kM_{ik}(C^{\mathsf T})_{kj}=\sum_kM_{ik}C_{jk}=\delta_{ij}\det M$: this is exactly the first [[#Cofactor identities|cofactor identity]].
 
-### Example — det of A(a)
+### Example 3.4.4 — det of A(a)
 
 Compute $\det A(a)$ for
 $$A(a)=\begin{pmatrix}1&a&1\\1&1&a\\a&1&1\end{pmatrix}.$$
@@ -926,7 +963,7 @@ $$A_1(\mathbf b)=\begin{pmatrix}b_1&A_{12}\\b_2&A_{22}\end{pmatrix},\qquad A_2(\
 ($\mathbf b$ replacing column $1$, resp. column $2$), $(\#1)$ and $(\#2)$ give
 $$x_1=\frac{\det A_1(\mathbf b)}{\det A},\qquad x_2=\frac{\det A_2(\mathbf b)}{\det A}.$$
 
-**Example.**
+**Example 3.5.1.**
 $$\begin{cases}2x_1+x_2=5,\\x_1-x_2=1,\end{cases}\qquad A=\begin{pmatrix}2&1\\1&-1\end{pmatrix},\quad\mathbf b=\begin{pmatrix}5\\1\end{pmatrix}.$$
 $\det A=-3\ne0$, so there is a unique solution. $A_1(\mathbf b)=\begin{pmatrix}5&1\\1&-1\end{pmatrix}$ has $\det=-6$, and $A_2(\mathbf b)=\begin{pmatrix}2&5\\1&1\end{pmatrix}$ has $\det=-3$. So
 $$x_1=\frac{\det A_1(\mathbf b)}{\det A}=2,\qquad x_2=1.$$
@@ -1086,12 +1123,12 @@ Let $A$ be of size $m\times n$ ($m$ equations, $n$ unknowns), and $r=\operatorna
 
 **Summary.** The solution set of a consistent rectangular system is a point, a line, a plane, or a higher-dimensional affine subspace, according to $n-r$.
 
-**Example.** $x_1+x_2+x_3=2$, $x_2+x_3=1$:
+**Example 3.5.2.** $x_1+x_2+x_3=2$, $x_2+x_3=1$:
 $$A=\begin{pmatrix}1&1&1\\0&1&1\end{pmatrix},\qquad\mathbf b=\begin{pmatrix}2\\1\end{pmatrix},\qquad A\mathbf x=\mathbf b.$$
 Then $x_1=1$, $x_2=t$, $x_3=1-t$, so
 $$\mathbf x=\begin{pmatrix}1\\t\\1-t\end{pmatrix}=\underbrace{\begin{pmatrix}1\\0\\1\end{pmatrix}}_{\mathbf x_0}+t\underbrace{\begin{pmatrix}0\\1\\-1\end{pmatrix}}_{\mathbf u},\qquad\mathbf u\in\ker A.$$
 
-### Theorem — Cramer's rule
+### Theorem 3.5.3 — Cramer's rule
 
 Let $A$ be an $n\times n$ matrix over $\mathbb F$ with $\det A\ne0$, let $\mathbf b\in\mathbb F^n$, and let $A_i(\mathbf b)$ be $A$ with column $i$ replaced by $\mathbf b$ ($i=1,\dots,n$). The unique solution of $A\mathbf x=\mathbf b$ is
 $$x_i=\frac{\det A_i(\mathbf b)}{\det A},\qquad i=1,\dots,n.$$
@@ -1110,6 +1147,20 @@ since for $j\ne i$ the corresponding term is $0$ (the column $\mathbf C_j$ appea
 $$\det A_i(\mathbf b)=\sum_{j=1}^nb_jC_{ji}.$$
 Since $(\operatorname{adj}A)_{ij}=C_{ji}$, Cramer's rule gives
 $$\mathbf x=\frac{(\operatorname{adj}A)\mathbf b}{\det A}=A^{-1}\mathbf b.$$
+(The cofactors $C_{ji}$ are unchanged by the replacement, since their minors delete column $i$.)
+
+**Singular $A$.** The identity $\det A_i(\mathbf b)=x_i\det A$ still holds for any solution, so a non-zero replacement determinant rules out a solution. But all replacement determinants being zero does not guarantee one: for $A=0$ ($2\times2$) and $\mathbf b=(1,0)^{\mathsf T}$, both vanish yet $A\mathbf x=\mathbf b$ is impossible. The general test remains $\operatorname{rank}[A\mid\mathbf b]=\operatorname{rank}A$.
+
+**Example 3.5.4 (a system depending on parameters).** Solve $A(a)\mathbf x=(1,c,1)^{\mathsf T}$ with $A(a)$ from the [[#Example 3.4.4 — det of A(a)|example above]], $\det A(a)=(a-1)^2(a+2)$. The cofactor matrix is
+$$C(a)=\begin{pmatrix}1-a&a^2-1&1-a\\1-a&1-a&a^2-1\\a^2-1&1-a&1-a\end{pmatrix}\qquad\Big(\text{e.g. }C_{12}=-\begin{vmatrix}1&a\\a&1\end{vmatrix}=a^2-1\Big).$$
+- $a\ne1,-2$: dividing $C(a)^{\mathsf T}$ by $\det A(a)$ and cancelling $1-a$,
+$$A(a)^{-1}=\frac1{(1-a)(a+2)}\begin{pmatrix}1&1&-(a+1)\\-(a+1)&1&1\\1&-(a+1)&1\end{pmatrix},\qquad\mathbf x=\frac1{(1-a)(a+2)}\begin{pmatrix}c-a\\c-a\\2-(a+1)c\end{pmatrix},$$
+a unique solution for every $c$.
+- $a=1$: every row is $(1,1,1)$, so $\operatorname{Im}A=\operatorname{span}\{(1,1,1)^{\mathsf T}\}$ and $\ker A=\operatorname{span}\{(-1,1,0)^{\mathsf T},(-1,0,1)^{\mathsf T}\}$. Consistency needs $c=1$; then $\mathbf x=(1-s-t,s,t)^{\mathsf T}$, a plane of solutions. If $c\ne1$ there is none.
+- $a=-2$: the columns sum to zero and the first two are independent, so $\operatorname{Im}A=\{\mathbf y:y_1+y_2+y_3=0\}$ and $\ker A=\operatorname{span}\{(1,1,1)^{\mathsf T}\}$. Consistency needs $1+c+1=0$, i.e. $c=-2$; then $\mathbf x=(t,t,1+t)^{\mathsf T}$, a line of solutions. If $c\ne-2$ there is none.
+
+**Example 3.5.5 (the inverse of a shear by cofactors).** $S_\lambda=\begin{pmatrix}1&\lambda&0\\0&1&0\\0&0&1\end{pmatrix}$ is upper triangular, so $\det S_\lambda=1$. Its cofactor matrix is
+$$C=\begin{pmatrix}1&0&0\\-\lambda&1&0\\0&0&1\end{pmatrix}\quad\Big(\text{e.g. }C_{21}=-\begin{vmatrix}\lambda&0\\0&1\end{vmatrix}=-\lambda\Big),\qquad S_\lambda^{-1}=\frac{C^{\mathsf T}}{\det S_\lambda}=\begin{pmatrix}1&-\lambda&0\\0&1&0\\0&0&1\end{pmatrix}=S_{-\lambda}.$$
 
 ### Computational cost
 
@@ -1192,7 +1243,7 @@ $$U\mathbf y_p=\mathbf d_p-B\mathbf y_f$$
 - $r<n$: a consistent system has infinitely many solutions.
 - $r=m$: the system is consistent for every right-hand side.
 
-### Proposition — Row rank equals column rank
+### Proposition 3.5.6 — Row rank equals column rank
 
 For an $m\times n$ matrix $A$,
 $$\operatorname{rank}A^{\mathsf T}=\operatorname{rank}A.$$
@@ -1219,3 +1270,18 @@ $$\underbrace{T(\mathbf x)=\mathbf b}_{\text{linear map}}\iff\underbrace{A\mathb
 2. **Geometric examples.** They motivate two questions: which outputs can be reached, and which inputs are lost?
 3. **Images, kernels, ranks.** For $A\in\mathbb F^{m\times n}$: $\operatorname{Im}A=\operatorname{span}\{\mathbf C_1,\dots,\mathbf C_n\}\subseteq\mathbb F^m$, $\ker A=\{\mathbf x:A\mathbf x=\mathbf 0\}\subseteq\mathbb F^n$, $\dim\ker A=n-r$.
 4. **Transpose, adjoint, trace, special matrices.** $AB\ne BA$ in general, but $\operatorname{tr}(AB)=\operatorname{tr}(BA)$. Orthogonal matrices $\to$ geometric operations; Hermitian $\to$ quantum operations; unitary $\to$ evolution of isolated quantum systems.
+5. **Determinants, permutations, cofactors.** For a square matrix,
+$$\det A\ne0\iff\operatorname{rank}A=n\iff\ker A=\{\mathbf 0\}\iff A\text{ invertible}.$$
+$\det$ is multilinear and alternating in the columns with $\det I=1$; $\det(AB)=\det A\det B$, $\det A^{\mathsf T}=\det A$, $\det(\lambda A)=\lambda^n\det A$. Cofactors give $A\operatorname{adj}A=(\det A)I$. (The adjugate $\operatorname{adj}A$ and the adjoint $A^\dagger$ are different constructions.)
+6. **Solutions.** First ask whether $A\mathbf x=\mathbf b$ is consistent, then how many solutions it has:
+
+| Condition | Solution set of $A\mathbf x=\mathbf b$ |
+| --- | --- |
+| $\mathbf b\notin\operatorname{Im}A$ | $\varnothing$ |
+| $\mathbf b\in\operatorname{Im}A$, $r=n$ | one point $\mathbf x_0$ |
+| $\mathbf b\in\operatorname{Im}A$, $r<n$ | $\mathbf x_0+\ker A$, of dimension $n-r$ |
+
+   Square: full rank gives one solution for every $\mathbf b$. Wide ($n>m$): never a unique solution. Tall ($n<m$): some right-hand sides are unreachable.
+7. **Computation.** Elimination solves a dense system in $O(n^3)$ operations; recursive Laplace expansion costs $O(n!)$ per determinant. To get a basis of the original column space, take the original columns in the pivot positions (row operations need not preserve the column space itself).
+8. **Index notation.** A repeated index is summed; a single index is free. For example $y_i=A_{ij}x_j$, $(AB)_{ij}=A_{ik}B_{kj}$, $\operatorname{tr}A=A_{ii}$, $(\mathbf u\mathbf v^{\mathsf T})_{ij}=u_iv_j$, $(Q^{\mathsf T}Q)_{ij}=Q_{ki}Q_{kj}$, and $\operatorname{tr}(AB)=A_{ij}B_{ji}=B_{ji}A_{ij}=\operatorname{tr}(BA)$ (only scalar entries are swapped). With $K_{ij}=\varepsilon_{ijk}a_k$, $(K\mathbf x)_i=(\mathbf x\times\mathbf a)_i$ and $a_i=\frac12\varepsilon_{ijk}K_{jk}$; this explains the minus sign in [[#Rotations in space and Rodrigues' formula|Rodrigues' matrix]].
+9. **One example linking everything.** For a unit vector $\mathbf n\in\mathbb R^3$, $P=I-\mathbf n\mathbf n^{\mathsf T}$ has $(P^2)_{ij}=(\delta_{ik}-n_in_k)(\delta_{kj}-n_kn_j)=\delta_{ij}-n_in_j=P_{ij}$ (using $n_kn_k=1$), $\operatorname{Im}P=\mathbf n^\perp$, $\ker P=\operatorname{span}\{\mathbf n\}$, $\operatorname{rank}P=\operatorname{tr}P=2$, $\det P=0$. So $P\mathbf x=\mathbf b$ has no solution if $\mathbf n\cdot\mathbf b\ne0$, and the line $\mathbf x=\mathbf b+t\mathbf n$ if $\mathbf n\cdot\mathbf b=0$. The reflection $H=I-2\mathbf n\mathbf n^{\mathsf T}=2P-I$ instead has $H^2=I$, $\operatorname{rank}H=3$, $\det H=-1$, and $H\mathbf x=\mathbf b$ has the unique solution $\mathbf x=H\mathbf b$.

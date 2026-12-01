@@ -87,7 +87,7 @@ An $n$th-order linear ODE has $n$ linearly independent solutions.
 
 A set of $N$ functions $\{f_i(x)\}$ is **linearly dependent** if
 $$\sum_{i=1}^NC_if_i(x)=0\quad\forall x$$
-for $N$ constants $C_i$, not all of which are zero (cf. linear dependence of vectors, [[Vectors and Matrices - Chapter 2 Vectors#Definition — Linear independence|V&M Ch.2]]). Otherwise the functions are **linearly independent**. (Equivalently, if one or more of the functions can be written as a linear combination of the others, they are linearly dependent.)
+for $N$ constants $C_i$, not all of which are zero (cf. linear dependence of vectors, [[Vectors and Matrices - Chapter 2 Vectors#Definition 2.9.5 — Linear independence|V&M Ch.2]]). Otherwise the functions are **linearly independent**. (Equivalently, if one or more of the functions can be written as a linear combination of the others, they are linearly dependent.)
 
 ### Definition — Homogeneous ODE
 

@@ -23,6 +23,8 @@ tags: [concept, numbers-and-sets]
 - **Proposition 4 — Euclid's lemma.** $p$ prime, $p\mid ab\Rightarrow p\mid a$ or $p\mid b$; similarly for $p\mid a_1\cdots a_n$. *Idea:* if $p\nmid a$, write $xp+ya=1$ and multiply by $b$. → [[Numbers and Sets - Chapter 1 Elementary Number Theory#Proposition 4 — Euclid's lemma|proof]]
 - **Theorem 9 — Fundamental theorem of arithmetic.** Factorization into primes is unique up to order. *Idea:* $p_1$ divides some $q_i$, so $p_1=q_i$; cancel and induct. → [[Numbers and Sets - Chapter 1 Elementary Number Theory#Theorem 9 — Fundamental theorem of arithmetic|proof]]
 
+- **Chebyshev's theorem.** $\frac{\log2}2\frac x{\log x}\le\pi(x)\le6\log2\,\frac x{\log x}$ for large $x$. *Idea:* every prime in $(n,2n]$ divides $\binom{2n}n<2^{2n}$ (upper bound), and each prime power dividing $\binom{2n}n$ is at most $2n$ (lower bound). The Prime Number Theorem $\pi(x)\sim x/\log x$ and the Riemann Hypothesis are much sharper. → [[Numbers and Sets - Bonus Lecture Distribution of Primes#Theorem — Chebyshev's theorem|proof]]
+
 ## Consequences of unique factorization
 
 For $n=p_1^{a_1}\cdots p_k^{a_k}$ the factors are exactly $p_1^{b_1}\cdots p_k^{b_k}$ with $0\le b_i\le a_i$. gcd and lcm take the minimum and maximum exponents: see [[Greatest Common Divisors and Euclid's Algorithm]].

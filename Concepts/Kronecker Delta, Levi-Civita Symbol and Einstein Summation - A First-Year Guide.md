@@ -42,7 +42,7 @@ $\varepsilon_{ijk}=+1$ for $123,231,312$; $-1$ for $132,213,321$; $0$ if any two
 ## Contraction identities
 
 $$\varepsilon_{ijk}\varepsilon_{pqk}=\delta_{ip}\delta_{jq}-\delta_{iq}\delta_{jp},\qquad\varepsilon_{ijk}\varepsilon_{pjk}=2\delta_{ip},\qquad\varepsilon_{ijk}\varepsilon_{ijk}=6.$$
-→ [[Vectors and Matrices - Chapter 2 Vectors#Proposition — Epsilon identities|lecture]]
+→ [[Vectors and Matrices - Chapter 2 Vectors#Proposition 2.7.3 — Epsilon identities|lecture]]
 
 *Why the first holds:* if $i=j$ both sides are $0$. If $i\ne j$, one $k$ survives, and $\varepsilon_{pqk}\ne0$ only for $(p,q)=(i,j)$ (giving $+1$) or $(j,i)$ (giving $-1$).
 
