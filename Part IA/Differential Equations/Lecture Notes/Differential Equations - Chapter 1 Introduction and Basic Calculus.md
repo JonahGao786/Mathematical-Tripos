@@ -12,6 +12,7 @@ additional_sources:
     drive_file_id: 1hu9l9bS2XJpa1IA9AN4ddMDLBggMxSVs
     source_url: https://drive.google.com/file/d/1hu9l9bS2XJpa1IA9AN4ddMDLBggMxSVs/view
     source_pages: 8
+lecturer_notes: typeset Topic I (LN)
 tags: [lecture, differential-equations]
 ---
 
@@ -20,6 +21,7 @@ tags: [lecture, differential-equations]
 > [!abstract] Overview
 > Derivatives as limits; the order notation $O$ and $o$; chain, product, quotient and Leibniz rules; Taylor's theorem with its two remainder forms; L'Hôpital's rule.
 > *Ch.1 Introduction.pdf* is an earlier copy of pages 1–8 of *Ch.1 Differentiation.pdf* (pages 1–7 identical); page references are to the latter.
+> Page numbers refer to the handwritten notes; "LN" pages (topic.page) refer to the lecturer's typeset notes, which were used to complete this note.
 
 ## Results index
 
@@ -29,6 +31,7 @@ tags: [lecture, differential-equations]
 | [[#Aside — Limits]] | $\varepsilon$–$\delta$ definition; algebra of limits | 2–3 |
 | [[#Definition — Big O]] | bounded ratio | 5–6 |
 | [[#Definition — Little o]] | ratio $\to0$ | 6–7 |
+| [[#Aside — Properties of O and o]] | sums and compositions of $O$ and $o$ | LN I.5–6 |
 | [[#Remainder of the first-order approximation]] | $f(x_0+h)=f(x_0)+hf'(x_0)+o(h)$ | 7 |
 | [[#Theorem — Chain rule]] | $\frac{df}{dx}=F'(g(x))\frac{dg}{dx}$ | 8 |
 | [[#Theorem — Product rule]] | $(uv)'=u'v+uv'$; quotient rule | 8 |
@@ -147,6 +150,16 @@ $$\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}h=f'(x_0)+\lim_{h\to0}\frac{E(h)}h,$$
 and the last limit is zero. So $E(h)=o(h)$ as $h\to0$:
 $$f(x_0+h)=f(x_0)+hf'(x_0)+o(h)\qquad(h\to0).$$
 
+### Aside — Properties of O and o
+
+*(LN I.5–6.)* Omitting the limit point:
+- if $f=O(g)$, then $af=O(g)$ for any constant $a$;
+- if $f_1=O(g)$ and $f_2=O(g)$, then $f_1+f_2=O(g)$;
+- if $f_1=O(g)$ and $f_2=o(g)$, then $f_1+f_2=O(g)$;
+- if $f=O(g)$ and $g=o(h)$, then $f=o(h)$.
+
+Note the abuse of notation: $f=O(g)$ means $f$ belongs to the class $O(g)$. For instance $f=O(g)$ implies $-f=O(g)$, but certainly not $f=-f$.
+
 ## 1.2 Rules for differentiation
 
 ### Theorem — Chain rule
@@ -154,6 +167,10 @@ $$f(x_0+h)=f(x_0)+hf'(x_0)+o(h)\qquad(h\to0).$$
 Given $f(x)=F(g(x))$,
 $$\frac{df}{dx}=F'(g(x))\frac{dg}{dx}=\frac{dF}{dg}\cdot\frac{dg}{dx},$$
 where $F'(g(x))$ is the derivative of $F$ with respect to its argument, evaluated at $g(x)$. E.g. $\frac d{dx}\sin(x^2-x+2)=\cos(x^2-x+2)\,(2x-1)$.
+
+**Proof** *(LN I.6–7)*. With $g$ differentiable, $g(x+h)=g(x)+hg'(x)+o(h)$. Put $X=g(x)$ and $H=hg'(x)+o(h)$; then $F(X+H)=F(X)+HF'(X)+o(H)$, so
+$$\frac{df}{dx}=\lim_{h\to0}\frac{[hg'(x)+o(h)]F'(X)+o(H)}h=g'(x)F'(g(x))+\lim_{h\to0}\frac{o(H)}h.$$
+The last limit is $0$: if $g'(x)=0$ then $H=o(h)$, so $o(H)$ is certainly $o(h)$; if $g'(x)\ne0$ then $H$ is proportional to $h$ for small $h$, so again $o(H)=o(h)$.
 
 ### Theorem — Product rule
 

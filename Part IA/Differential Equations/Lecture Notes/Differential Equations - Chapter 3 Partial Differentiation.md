@@ -7,6 +7,7 @@ source_file: Ch.3 Partial Differentiation.pdf
 drive_file_id: 1phlBx3t9Z1WBrEaiYl2z-Ly9wsGhzA4E
 source_url: https://drive.google.com/file/d/1phlBx3t9Z1WBrEaiYl2z-Ly9wsGhzA4E/view
 source_pages: 11
+lecturer_notes: typeset Topic I (LN)
 tags: [lecture, differential-equations]
 ---
 
@@ -15,6 +16,7 @@ tags: [lecture, differential-equations]
 > [!abstract] Overview
 > Partial derivatives of functions of several variables, the multivariate chain rule (differential and integral forms), and its applications: change of variables, implicit differentiation (cyclic and reciprocal rules), and differentiating an integral with respect to a parameter.
 > Prerequisites: [[Differential Equations - Chapter 1 Introduction and Basic Calculus]], [[Differential Equations - Chapter 2 Integration]].
+> Page numbers refer to the handwritten notes; "LN" pages (topic.page) refer to the lecturer's typeset notes, which were used to complete this note.
 
 ## Results index
 
@@ -116,6 +118,11 @@ $$\frac d{dx}f(x,y(x))=\frac{\partial f}{\partial x}\frac{dx}{dx}+\frac{\partial
 $$\Delta f=\int df=\int\Big(\frac{\partial f}{\partial x}dx+\frac{\partial f}{\partial y}dy\Big),$$
 where $\Delta f$ is the change in $f$ between the end points (we need to integrate along a given path). For $f(x(t),y(t))$:
 $$\Delta f=\int\Big(\frac{\partial f}{\partial x}\frac{dx}{dt}+\frac{\partial f}{\partial y}\frac{dy}{dt}\Big)dt.$$
+For given end points the result does not depend on the path.
+
+**Example** *(LN I.25)*. From $A=(x_1,y_1)$ to $B=(x_2,y_2)$ via $C=(x_2,y_1)$:
+$$\Delta f=\int_{x_1}^{x_2}\frac{\partial f}{\partial x}(x,y_1)\,dx+\int_{y_1}^{y_2}\frac{\partial f}{\partial y}(x_2,y)\,dy=[f(x_2,y_1)-f(x_1,y_1)]+[f(x_2,y_2)-f(x_2,y_1)]=f(x_2,y_2)-f(x_1,y_1).$$
+Going via $D=(x_1,y_2)$ instead gives $[f(x_1,y_2)-f(x_1,y_1)]+[f(x_2,y_2)-f(x_1,y_2)]$, the same answer.
 
 ## 3.4 Applications of the multivariate chain rule
 

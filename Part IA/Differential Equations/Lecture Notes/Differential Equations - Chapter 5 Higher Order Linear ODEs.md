@@ -7,6 +7,7 @@ source_file: Ch.5 Higher Order Linear ODEs.pdf
 drive_file_id: 1zZMeu0U4PjDGE0fJuLsDnVFj5p1KfLcB
 source_url: https://drive.google.com/file/d/1zZMeu0U4PjDGE0fJuLsDnVFj5p1KfLcB/view
 source_pages: 41
+lecturer_notes: typeset Topic IV (LN)
 tags: [lecture, differential-equations]
 ---
 
@@ -15,6 +16,7 @@ tags: [lecture, differential-equations]
 > [!abstract] Overview
 > Second-order linear ODEs with constant coefficients. Linearity of the differential operator gives the general solution as complementary function plus particular integral. Complementary functions come from $e^{\lambda x}$ and the characteristic equation; complex roots give oscillations, and repeated roots are handled by detuning, which produces $xe^{\lambda x}$. For non-constant coefficients: reduction of order finds a second solution from a first; phase space and solution vectors; the Wronskian tests linear independence, and Abel's identity gives it without solving the ODE. Equidimensional equations reduce to constant coefficients. For forced equations: trial particular integrals, resonance (handled by detuning, giving a factor $t$, or $\ln x$ for equidimensional equations), and variation of parameters. Finally the damped, forced mass–spring system: light, critical and heavy damping, and the transient and steady-state forced response; impulses, the Dirac delta function, and delta-function forcing with its jump condition; the Heaviside step function and step forcing; second-order discrete (difference) equations, with the Fibonacci sequence; and series solutions: ordinary and singular points, Fuchs' theorem, Frobenius series and the indicial equation, and when a second solution needs a logarithm.
 > Prerequisite: [[Differential Equations - Chapter 4 First-Order Linear Differential Equations]] ($e^{\lambda x}$ as eigenfunction, CF + PI).
+> Page numbers refer to the handwritten notes; "LN" pages (topic.page) refer to the lecturer's typeset notes, which were used to complete this note.
 
 ## Results index
 
@@ -401,6 +403,10 @@ with the non-resonant P.I. from the [[#Trial particular integrals|table above]].
 
 **Note.** If the homogeneous equation is degenerate, we may need $t^2\times(\text{non-resonant P.I.})$.
 
+**Aside — behaviour close to resonance** *(LN IV.20)*. For $\omega$ near $\omega_0$, the detuned particular integral $y_p=\frac1{\omega_0^2-\omega^2}(\sin\omega t-\sin\omega_0t)$ factorises as
+$$y_p=\frac{-2}{(2\omega+\Delta\omega)\Delta\omega}\cos\Big(\big(\omega+\tfrac{\Delta\omega}2\big)t\Big)\sin\Big(\frac{\Delta\omega}2t\Big),\qquad\Delta\omega=\omega_0-\omega,$$
+using $\sin\omega t-\sin\omega_0t=2\cos\frac{(\omega+\omega_0)t}2\sin\frac{(\omega-\omega_0)t}2$. For $\Delta\omega\ll\omega$ the slow factor at frequency $\Delta\omega/2$ modulates the amplitude of the fast oscillation: **beating**. As $\Delta\omega\to0$ the modulation period tends to infinity, and the amplitude grows linearly, recovering $-\frac t{2\omega_0}\cos\omega_0t$.
+
 ### Resonance in equidimensional equations
 
 Consider $ax^2y''+bxy'+cy=f(x)$ with $y_c=Ax^{k_1}+Bx^{k_2}$ (assume non-degenerate, $k_1\ne k_2$).
@@ -521,6 +527,8 @@ $$y(\tau)=e^{-\kappa\tau}\Big(A\sin\big(\sqrt{1-\kappa^2}\,\tau\big)+B\cos\big(\
 The oscillations are at (angular) frequency
 $$\omega_{\text{freq}}=\sqrt{1-\kappa^2}\,\omega_0\ \to\ \omega_0\quad\text{as }\kappa\to0,\qquad\text{period}=\frac{2\pi}{\omega_0\sqrt{1-\kappa^2}}.$$
 
+The amplitude decays with (dimensionless) decay time $1/\kappa$.
+
 **2) Critical damping, $\kappa=1$.** Degenerate case $\lambda_1=\lambda_2=-\kappa=-1$. General solution:
 $$y(\tau)=e^{-\kappa\tau}(A+B\tau)=e^{-\tau}(A+B\tau).$$
 
@@ -556,6 +564,8 @@ $$y(\tau)=\underbrace{Ae^{-|\lambda_1|\tau}}_{\text{dominates long-term motion (
 \end{document}
 ```
 *Heavy damping (here $\kappa=2$, $A=1$, $B=-0.7$): the sum (green) of a slowly decaying term (blue) and a quickly decaying term (red); the slow one dominates at large $\tau$.*
+
+The solution first varies on the fast timescale $1/|\lambda_2|$; once that term has decayed it approaches $Ae^{-|\lambda_1|\tau}$, with decay time $1/|\lambda_1|$.
 
 **Note.** The unforced response eventually decays to zero (in all three cases).
 
@@ -675,6 +685,7 @@ $$\delta(t)=\lim_{\varepsilon\to0}D(t;\varepsilon).$$
 2. $\int_{-\infty}^\infty\delta(t)\,dt=1$.
 3. For all functions $g(t)$ that are continuous at $t=0$,
 $$\int_{-\infty}^\infty g(t)\delta(t)\,dt=\lim_{\varepsilon\to0}\int_{-\infty}^\infty g(t)D(t;\varepsilon)\,dt=g(0)\lim_{\varepsilon\to0}\int_{-\infty}^\infty D(t;\varepsilon)\,dt=g(0).$$
+This is the **sampling property**: the delta function samples the value of the test function at $0$.
 
 More generally, for $g$ continuous at $t=t_0$,
 $$\int_a^bg(t)\,\delta(t-t_0)\,dt=\begin{cases}g(t_0)&\text{if }a<t_0<b,\\0&\text{if }t_0<a\text{ or }t_0>b,\\\text{undefined}&\text{otherwise.}\end{cases}$$
@@ -960,6 +971,17 @@ $$a_n=\frac{a_{n-1}}{n(n+1)}\ \Rightarrow\ a_n=\frac{a_0}{n!\,(n+1)!},\qquad\the
 *$\sigma_1=0$:* $a_nn(n-1)=a_{n-1}$, and $n=1$ gives $a_1\cdot0=a_0$, contradicting $a_0\ne0$. Therefore
 $$y_2=\sum_{n=0}^\infty b_nx^n+c\,y_1(x)\ln x$$
 is the second independent solution. Determine $\{b_n\}$ and $c$ by substituting into the ODE, or by the method of [[#Reduction of order|reduction of order]], or otherwise.
+
+**Construction of the second solution (non-examinable)** *(LN IV.46–48)*. Substituting $y_2=cy_1\ln x+\sum b_nx^n$ into $x^2y''-xy=0$, the log terms cancel (as $y_1$ is a solution), leaving
+$$2cxy_1'-cy_1+\sum_{n\ge0}b_n\big(n(n-1)x^n-x^{n+1}\big)=0.$$
+With $y_1=\sum a_nx^{n+1}$, $a_n=\frac{a_0}{n!(n+1)!}$, so $2xy_1'-y_1=\sum a_n(2n+1)x^{n+1}$, the coefficient of $x^n$ ($n\ge1$) gives
+$$c\,a_{n-1}(2n-1)+n(n-1)b_n-b_{n-1}=0.$$
+- $n=1$: $ca_0=b_0$, which fixes $c=b_0/a_0$.
+- $b_1$ is free but only adds a multiple of $y_1$, so take $b_1=0$; then $b_2=-\frac34b_0$, $b_3=-\frac7{36}b_0,\dots$
+
+Hence
+$$y_2=b_0\ln x\sum_{n\ge0}\frac{x^{n+1}}{n!(n+1)!}+b_0\Big(1-\frac34x^2-\frac7{36}x^3+\cdots\Big).$$
+Reduction of order ($y_2=vy_1$ with $v'=B/y_1^2$) produces the same form, and explains why a $\ln x$ term must appear: $v'=\frac B{a_0^2x^2}\big(1-x+\frac7{12}x^2-\cdots\big)$ contains a $1/x$ term, which integrates to $\ln x$.
 
 **Example (case 3).** $(1-x^2)y''-2xy'+2y=0$. We found the series solution about $x=0$ [[#Example — series solution about an ordinary point|earlier]]. What about around $x=-1$? Substitute $z=1+x$ and expand about $z=0$ $\Rightarrow$ indicial equation $\sigma^2=0$, so $\sigma_1=\sigma_2=0$ (repeated root).
 
