@@ -27,6 +27,8 @@ tags: [concept, differential-equations]
 - **Sylvester's criterion.** Leading principal minors $+,+,\dots,+$ $\iff$ positive definite; $-,+,-,\dots$ $\iff$ negative definite. → [[Differential Equations - Chapter 6 Multivariate Functions Applications#Sylvester's criterion|lecture]]
 - **Contours** near a non-degenerate stationary point are $\lambda_1\xi^2+\lambda_2\eta^2=$ const in principal axes: ellipses at extrema, hyperbolas at saddles. Worked example: $4x^3-12xy+y^2+10y+6$ has a saddle at $(1,1)$ and a minimum at $(5,25)$. → [[Differential Equations - Chapter 6 Multivariate Functions Applications#Contours near a stationary point|lecture]]
 
+- **Sylvester's criterion, converse.** If all leading minors are positive, induct on their size: two negative eigenvalues of $H_{k+1}$ would give a vector with no last component on which the form is negative, contradicting $H_k$ positive definite. → [[Differential Equations - Chapter 6 Multivariate Functions Applications#Sylvester's criterion|proof]]
+
 ## Related
 
 [[Partial Derivatives and the Multivariate Chain Rule]] · [[Taylor Series and Taylor's Theorem]] · [[Fixed Points and Stability]]

@@ -3795,10 +3795,12 @@
         "Worked system example checked numerically (eigenvectors, u = (-4,-1)).",
         "Saddle and unstable-node phase portraits redrawn as computed trajectories.",
         "Predator-prey fixed points, Jacobians and eigenvalues checked; phase portrait trajectories computed numerically (RK4).",
-        "Characteristics: general solution psi = F(x + ct) added in a callout."
+        "Characteristics: general solution psi = F(x + ct) added in a callout.",
+        "pp.20-23: characteristics, unforced and forced first-order examples, second-order wave equation and the released-bump example (forced example checked by substitution).",
+        "Lecturer's Topic V used for: Sylvester converse proof, saddle asymptotes, resonant forcing of systems, degenerate phase portraits, waves on a string, diffusion equation (6.3)."
       ],
       "unresolved_todos": [],
-      "diagram_note": "TikZ: contours with ds (p.1); max/min/saddle contour panels with gradient arrows (pp.3-4; 3D surface sketches not redrawn); line x0 + s s-hat through contours (p.4).",
+      "diagram_note": "TikZ: contours with ds (p.1); max/min/saddle contour panels with gradient arrows (pp.3-4; 3D surface sketches not redrawn); line x0 + s s-hat through contours (p.4); left-moving profile (p.20), splitting bump (p.23), erf profiles (LN).",
       "page_hashes": [
         "02c62c99978056ae03ed",
         "d78146fabaf53ce66436",
@@ -3819,15 +3821,18 @@
         "cac25c9a4a5e494e9516",
         "bf05fa7aaa27d38e5a42",
         "57943187b6aa3a2721dc",
-        "3938bbfe16449a2ae568"
+        "7644a4581f28e1a70d80",
+        "5932912c015a10e4382e",
+        "01abaec167e173dcdc35",
+        "a39416fb1d9eed457c3f"
       ],
-      "observed_source_modified_timestamp": "2026-11-30T16:18:35.823Z",
-      "processed_source_modified_timestamp": "2026-11-30T16:18:35.823Z",
-      "total_page_count": 20,
-      "visually_inspected_pages": "pp.14-20 (2026-11-30; p.14 re-rendered); pp.1-13 matched baseline hashes",
-      "source_sha256": "ec5defcd484a01730075174c74db822e059c410f567c901b9bd683504d09b6a7",
-      "source_size_bytes": 3883144,
-      "last_successful_processing_at": "2026-11-30",
+      "observed_source_modified_timestamp": "2026-12-02T17:38:30.723Z",
+      "processed_source_modified_timestamp": "2026-12-02T17:38:30.723Z",
+      "total_page_count": 23,
+      "visually_inspected_pages": "pp.20-23 (2026-12-02); pp.1-19 matched baseline hashes",
+      "source_sha256": "b694f9c13a3258da71ce7a2505ff93e0ca0cd6e97085d37ce8f8c8a3e528fb75",
+      "source_size_bytes": 4530327,
+      "last_successful_processing_at": "2026-12-02T19:00:00Z",
       "status": "processed"
     },
     "1DI95lqKNiVZed3VucgyRB_uS7KzO0ANX": {
@@ -3844,23 +3849,27 @@
       "normalizations": [
         "Box example: the two sketches share face and vertex but use a short vs long edge; caption states this.",
         "Unnumbered definitions kept as headings without numbers (source numbers Facts 9.3-9.5 only).",
-        "p.4 Note on reflections rephrased (source aside: \"need to break open tetrahedron & reassemble\")."
+        "p.4 Note on reflections rephrased (source aside: \"need to break open tetrahedron & reassemble\").",
+        "p.4 re-read (G_0 and the transpositions added); pp.5-6: cube group S_4 x C_2 and the non-examinable dodecahedron A_5 x C_2.",
+        "p.6: the vertex rotation's 3-cycle explained (each vertex lies on exactly two of the five cubes); justification of ker phi and the direct-product conditions added as explanations."
       ],
       "unresolved_todos": [],
-      "diagram_note": "TikZ: box flags (p.1); rotation of the tetrahedron about a vertex axis (p.4); four big diagonals of the cube (p.4).",
+      "diagram_note": "TikZ: box flags (p.1); rotation of the tetrahedron about a vertex axis (p.4); four big diagonals of the cube (p.4); dodecahedron face-on view (p.5).",
       "page_hashes": [
         "0f323f7b1c1fd54224f7",
         "b53221c15b8107f63186",
         "beaf975ae1720e568029",
-        "6b31044081ac58733b5c"
+        "69254f3488f00e91a598",
+        "adf4edb9829e9c1bbf09",
+        "8f2a561d784fc0215f9f"
       ],
-      "observed_source_modified_timestamp": "2026-11-30T17:09:21.408Z",
-      "processed_source_modified_timestamp": "2026-11-30T17:09:21.408Z",
-      "total_page_count": 4,
-      "visually_inspected_pages": "pp.1-4 (2026-11-30; p.1 extended, pp.2-4 new)",
-      "source_sha256": "33d06027cc49f4d66581e3e581c76ca889c43e41306ac212080eb49b6762b222",
-      "source_size_bytes": 960153,
-      "last_successful_processing_at": "2026-11-30",
+      "observed_source_modified_timestamp": "2026-12-02T17:38:39.808Z",
+      "processed_source_modified_timestamp": "2026-12-02T17:38:39.808Z",
+      "total_page_count": 6,
+      "visually_inspected_pages": "pp.4-6 (2026-12-02); pp.1-3 matched baseline hashes",
+      "source_sha256": "3b343055dcbca6d6f96679ceb39c12ba9e73458d8f719a23ce205f9379035a97",
+      "source_size_bytes": 1362551,
+      "last_successful_processing_at": "2026-12-02T19:00:00Z",
       "status": "processed"
     },
     "1gzn1O662jUaayZ5RGokuqdEpsV7K_CeD": {
@@ -3902,17 +3911,17 @@
   "attachment_policy": "Commit Markdown notes and required sync metadata only. Embed TikZ source as text in the notes; PDF/image rendering, compiled diagrams and preview assets remain outside the repository. Drive links supplement the actual drawings.",
   "transcription_policy": "Produce clean mathematical notes. Correct obvious typos, variable-name inconsistencies, missing brackets or exponents, and harmless shorthand when the intended meaning is clear from the visually inspected source and mathematical context. Make routine algebra or immediate implicit steps explicit where helpful. Reserve TODOs for substantive mathematical errors, essential logical gaps, genuinely unresolved meaning, or truly unfinished work. Do not invent a new proof or solve an unfinished problem. Keep source traceability and record normalization summaries in the manifest rather than cluttering notes with minor correction flags.",
   "last_run": {
-    "date": "2026-12-01",
-    "completed_at": "2026-12-01T15:00:00Z",
-    "scope": "Final-version pass for V&M and N&S: Drive sync of changed files plus gap-filling from the lecturer's typeset V&M notes; example sheets skipped.",
-    "new_source_count": 1,
-    "modified_source_count": 1,
+    "date": "2026-12-02",
+    "completed_at": "2026-12-02T19:00:00Z",
+    "scope": "Final-version pass for DE and Groups: changed handwritten notes plus gap-filling from the DE lecturer notes (topic0-5); example sheets skipped (Groups 3 changed, not read).",
+    "new_source_count": 6,
+    "modified_source_count": 2,
     "processed_source_count": 2,
     "pending_source_count": 0,
-    "reading_method": "Drive connector: changed-file search since 2026-11-30T17:09:21Z (Groups Ch.9 unchanged since processing). pagediff.py selected V&M Ch.4 pp.32-36; Bonus Lecture new (4 pp). Lecturer notes read as extracted text.",
-    "visually_inspected_page_count": 9,
+    "reading_method": "Drive connector: changed-file search since 2026-12-01T13:28Z. pagediff selected Groups Ch.9 pp.4-6 and DE Ch.6 pp.20-23. topic0-5 read as extracted text.",
+    "visually_inspected_page_count": 7,
     "pending": [],
-    "commit_message": "notes: finalise V&M and N&S notes from 2026-12-01"
+    "commit_message": "notes: finalise DE and Groups notes from 2026-12-02"
   },
   "diagram_policy": "Use actual TikZ drawings in fenced tikz Markdown blocks for the user’s installed Obsidian TikZJax plugin. Preserve source layout, connected paths, geometry, labels, directions and colours; do not substitute MathJax arrow arrays or automatic Mermaid layouts for mathematical drawings. Compile and visually check temporary output where supported. Commit no binary attachments; preserve incomplete work and record genuine unresolved content.",
   "inventory_file_count": 10,
@@ -5030,5 +5039,49 @@
       }
     ],
     "reading_method": "Text extracted with pdftotext (genuine typeset text, not OCR) and compared section by section with the notes."
+  },
+  "lecturer_notes_de": {
+    "note": "Christopher Thomas's typeset DE notes, topic0-5.pdf in the Goodnotes root folder (uploaded 2026-12-02); used as supplementary sources to fill gaps. Pages cited as LN topic.page.",
+    "sources": [
+      {
+        "file": "topic0.pdf",
+        "drive_file_id": "1wZoT-dsxljTzJ0qcq-eTuJFPP2QCMA0M",
+        "pages": 3,
+        "sha256": "67eda39cd7837d14bb8153701c51ba5bb6daabc753c72b0d151b4641c07219aa"
+      },
+      {
+        "file": "topic1.pdf",
+        "drive_file_id": "1aRLLrO697zxod3p6UHya-eofJo-9GuuU",
+        "pages": 29,
+        "sha256": "f6addda8c5c70e4c6d2b9043819ef31748f15382c9e680ee20275ced73816b84"
+      },
+      {
+        "file": "topic2.pdf",
+        "drive_file_id": "1-HZpFi30vJYRn5TBMJUupbItT8R85AFb",
+        "pages": 14,
+        "sha256": "1ff5587eeeaf33ccbbd71ffacd7ee1b1816091036ba2d4e8de5c727c0664670f"
+      },
+      {
+        "file": "topic3.pdf",
+        "drive_file_id": "1fL59fxwJdKuXO9ELrbBcEhaSkR7ZvXFn",
+        "pages": 20,
+        "sha256": "dcc69dbc4f88cd966b397c1ca1568bbcf69308edc215bb2067622b7dbb2130d2"
+      },
+      {
+        "file": "topic4.pdf",
+        "drive_file_id": "1dklx9NmdryT6d7rVBFooSQXLruwpUojr",
+        "pages": 48,
+        "sha256": "55791bf9553a700472f75e2e0b6962d364e5ab38330830754a9d65a5fc0aeb75"
+      },
+      {
+        "file": "topic5.pdf",
+        "drive_file_id": "1LrvaSdtVjwa9vjNzweUJmhkW3lEFtFAj",
+        "pages": 32,
+        "sha256": "83df9de1a3c3aacf86511be0d2699536851dcd96205d4ce66420c0c62e6d3c65"
+      }
+    ],
+    "reading_method": "Text extracted with pdftotext (typeset, not OCR) and compared topic by topic with DE Chapters 1-6.",
+    "added": "Ch.1 O/o properties, chain-rule proof; Ch.2 ln x example, Taylor remainder sketch; Ch.3 path-independence example; Ch.4 finite solution, isotope dating, inexact differential, logistic-map cascade and chaos; Ch.5 beating, decay times, sampling property, second Frobenius solution; Ch.6 see its record.",
+    "groups": "No lecturer notes for Groups were found in Drive."
   }
 }

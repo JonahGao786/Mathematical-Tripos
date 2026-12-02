@@ -7,6 +7,7 @@ source_file: Ch.2 Integration.pdf
 drive_file_id: 1nJYhFVmMI7O9dls3BfHoF7do6W0uNg9N
 source_url: https://drive.google.com/file/d/1nJYhFVmMI7O9dls3BfHoF7do6W0uNg9N/view
 source_pages: 7
+lecturer_notes: typeset Topic I (LN)
 tags: [lecture, differential-equations]
 ---
 
@@ -15,6 +16,7 @@ tags: [lecture, differential-equations]
 > [!abstract] Overview
 > Reviews integration as "area under a curve" (Riemann sums) and as the "inverse of differentiation" (fundamental theorem of calculus), then the techniques of substitution and integration by parts.
 > Prerequisite: [[Differential Equations - Chapter 1 Introduction and Basic Calculus]].
+> Page numbers refer to the handwritten notes; "LN" pages (topic.page) refer to the lecturer's typeset notes, which were used to complete this note.
 
 ## Results index
 
@@ -27,6 +29,7 @@ tags: [lecture, differential-equations]
 | [[#Substitution]] | inner-function substitution | 5 |
 | [[#Trigonometric and hyperbolic substitutions]] | table of substitutions | 5–6 |
 | [[#Integration by parts]] | $\int uv'=uv-\int u'v$ | 7 |
+| [[#Aside — Sketch proof of Taylor's theorem (non-examinable)]] | repeated integration by parts gives the remainder $E_n$ | LN I.19 |
 
 ## 2.1 Integral as Riemann sums
 
@@ -157,3 +160,14 @@ $$\int uv'\,dx=uv-\int u'v\,dx.$$
    $$I=\int\log x\,dx=x\log x-\int dx=x(\log x-1)+C.$$
 
 The method also works for inverse trigonometric and hyperbolic functions.
+
+**Example** *(LN I.19)*. $\displaystyle\int\ln x\,dx$: take $u=\ln x$, $v'=1$, so $v=x$ and
+$$\int\ln x\,dx=x\ln x-\int x\cdot\frac1x\,dx=x\ln x-x+c.$$
+
+### Aside — Sketch proof of Taylor's theorem (non-examinable)
+
+*(LN I.19.)* Start from the fundamental theorem of calculus, $f(x)=f(0)+\int_0^xf'(t)\,dt$. Insert $1=-\frac d{dt}(x-t)$ and integrate by parts:
+$$f(x)=f(0)-\big[(x-t)f'(t)\big]_0^x+\int_0^x(x-t)f''(t)\,dt=f(0)+xf'(0)+\int_0^x(x-t)f''(t)\,dt.$$
+Replacing $x-t$ by $-\frac12\frac d{dt}(x-t)^2$ and repeating,
+$$f(x)=f(0)+xf'(0)+\frac{x^2}{2!}f''(0)+\dots+\frac{x^n}{n!}f^{(n)}(0)+E_n,\qquad E_n=\frac1{n!}\int_0^x(x-t)^nf^{(n+1)}(t)\,dt.$$
+A variant of the mean-value theorem then gives $E_n=\frac{f^{(n+1)}(x_n)}{n!}\int_0^x(x-t)^n\,dt=\frac{f^{(n+1)}(x_n)}{(n+1)!}x^{n+1}$ for some $0<x_n<x$, the remainder form in [[Differential Equations - Chapter 1 Introduction and Basic Calculus#Theorem — Taylor's theorem|Taylor's theorem]].

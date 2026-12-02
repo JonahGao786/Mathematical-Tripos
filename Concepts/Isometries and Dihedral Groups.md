@@ -30,6 +30,8 @@ tags: [concept, groups]
 
 - $D_6$ = symmetries of the equilateral triangle; $D_8$ (square): 4 rotations, 4 reflections.
 
+- Cube: $\operatorname{Isom}\cong S_4\times C_2$ (rotations $\cong S_4$ via the four big diagonals, times the central inversion $-I$); dodecahedron: $A_5\times C_2$ via its five inscribed cubes. → [[Groups - Chapter 9 Platonic Solids#Isometry group of the cube|lecture]] · [[Groups - Chapter 9 Platonic Solids#Isometry group of the dodecahedron|lecture]]
+
 ## Pitfalls
 
 - $D_{2n}$ has $2n$ elements (notation by order; some texts write $D_n$).

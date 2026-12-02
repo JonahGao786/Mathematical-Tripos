@@ -7,6 +7,7 @@ source_file: Ch.4 First-order Linear Differential Equations.pdf
 drive_file_id: 1WQLRtXlMNVEC8xnZlwGULErVVqAa5qL3
 source_url: https://drive.google.com/file/d/1WQLRtXlMNVEC8xnZlwGULErVVqAa5qL3/view
 source_pages: 25
+lecturer_notes: typeset Topic II–III (LN)
 tags: [lecture, differential-equations]
 ---
 
@@ -15,6 +16,7 @@ tags: [lecture, differential-equations]
 > [!abstract] Overview
 > Terminology for ODEs; the exponential function as the eigenfunction of $\frac d{dx}$; linear independence of functions; homogeneous linear ODEs with constant coefficients solved by $e^{\lambda x}$; forward Euler and its limit; series solutions; forced equations (particular integral + complementary function), with constant and eigenfunction forcing; non-constant coefficients via the integrating factor; then nonlinear first-order ODEs: separable and exact equations, solution curves, slope fields and isoclines; then fixed points, their stability by perturbation analysis, autonomous equations (chemical kinetics, the logistic equation), one-dimensional phase portraits, and fixed points of discrete equations including the logistic map.
 > Prerequisite: [[Differential Equations - Chapter 1 Introduction and Basic Calculus]].
+> Page numbers refer to the handwritten notes; "LN" pages (topic.page) refer to the lecturer's typeset notes, which were used to complete this note.
 
 ## Results index
 
@@ -193,6 +195,8 @@ $$\frac{db}{dt}=k_aa-k_bb\quad\Longrightarrow\quad\frac{db}{dt}+k_bb=k_aa_0e^{-k
 $$b(t)=De^{-k_bt}+\frac{k_aa_0}{k_b-k_a}e^{-k_at}.$$
 If $b=0$ at $t=0$:
 $$b(t)=\frac{k_aa_0}{k_b-k_a}\big(e^{-k_at}-e^{-k_bt}\big).$$
+Then $\dfrac{b(t)}{a(t)}=\dfrac{k_a}{k_b-k_a}\big(1-e^{(k_a-k_b)t}\big)$: measuring this ratio of isotopes allows rocks and other materials to be dated (e.g. carbon dating) *(LN II.11)*.
+
 For $k_b>k_a$, $a(t)$ decays from $a_0$ while $b(t)$ rises from $0$ to a maximum then decays. (Think about $k_b<k_a$ as an exercise.) If $k_a=k_b$, a different PI is needed (see [[#Radioactive decay revisited]]).
 
 ```tikz
@@ -226,6 +230,7 @@ $$\mu y=\int^x\mu(u)f(u)\,du.$$
 $$\ln\mu=\int^x\Big(\frac1u-1\Big)du=\ln x-x=\ln(xe^{-x})$$
 (dropping the irrelevant constant), so $\mu=xe^{-x}$. Then
 $$\frac d{dx}\big(xe^{-x}y\big)=\frac xxe^{-x}=e^{-x}\ \Rightarrow\ xe^{-x}y=-e^{-x}+C\ \Rightarrow\ y=-\frac1x+\frac Cxe^x.$$
+If $y$ must stay finite as $x\to0$, then $C=1$ and $y=\dfrac{e^x-1}x$ *(LN II.13)*.
 
 ### Radioactive decay revisited
 
@@ -300,6 +305,10 @@ A domain $\Omega$ is **path connected** if every pair of points of $\Omega$ can 
 \end{document}
 ```
 *Schematic. Right: the red loop around the hole cannot be shrunk to a point inside the domain.*
+
+**Aside — an inexact differential on a non-simply-connected domain** *(LN III.3–4)*. Take
+$$P=-\frac y{x^2+y^2},\qquad Q=\frac x{x^2+y^2},\qquad\frac{\partial P}{\partial y}=\frac{y^2-x^2}{(x^2+y^2)^2}=\frac{\partial Q}{\partial x}\quad\text{away from the origin}.$$
+In any simply connected region avoiding the origin, $P\,dx+Q\,dy=d\theta$, where $\theta$ is the polar angle ($\tan\theta=y/x$ gives $\partial\theta/\partial x=-y/(x^2+y^2)=P$). But on $0<x^2+y^2\le1$, which is not simply connected, it is not the differential of a single-valued function: $\theta$ increases by $2\pi$ around any closed path encircling the origin once.
 
 **Example.** $6y(y-x)\dfrac{dy}{dx}+2x-3y^2=0$, i.e.
 $$(2x-3y^2)\,dx+(6y^2-6xy)\,dy=0,\qquad P=2x-3y^2,\quad Q=6y^2-6xy.$$
@@ -637,3 +646,14 @@ Case $2<r<3$: $x_n$ again converges to $x_n=1-\frac1r$, now oscillating about it
 \end{document}
 ```
 *Cobweb diagram with $2<r<3$ (here $r=2.8$): the iterates spiral in to the stable fixed point $1-\frac1r$, alternately above and below it.*
+
+Larger $r$ (*LN III.16–20*; the iterates stay in $[0,1]$ when $0<r<4$):
+- **$3<r<1+\sqrt6\approx3.449$**: both fixed points are unstable. For almost all starting points the iterates approach a **stable limit cycle of period $2$**, $x_{n+2}=x_n$, oscillating between two values on either side of $1-\frac1r$; these values are stable fixed points of the second iterate $f(f(x))$.
+- **$1+\sqrt6<r<3.54409$**: a stable limit cycle of **period $4$**, $x_{n+4}=x_n$, over a shorter range of $r$.
+- **$3.54409<r<3.56995$**: limit cycles of period $8,16,32,\dots$: a **period-doubling cascade**. The ranges shrink rapidly, the ratio of successive ranges tending to the Feigenbaum constant $\approx4.66920$.
+- **$r>3.56995$**: the map is **chaotic**: for almost all initial conditions the iterates do not settle into a finite cycle, and they are extremely sensitive to the initial condition. There are a few "islands of stability", small ranges of $r$ with a limit cycle again.
+
+A **bifurcation diagram** plots the long-term values of the iterates against $r$: a single branch for $r<3$, then $2$, $4$, $8,\dots$ branches, then chaos.
+
+> [!note] Explanation
+> The logistic map is the forward-Euler discretisation of the differential logistic equation: $\frac{y_{n+1}-y_n}{\Delta t}=\lambda y_n\big(1-\frac{y_n}Y\big)$ gives $y_{n+1}=(1+\lambda\Delta t)y_n\big(1-\frac{\lambda\Delta t}{Y(1+\lambda\Delta t)}y_n\big)$, which is $x_{n+1}=rx_n(1-x_n)$ with $x_n=\frac{\lambda\Delta t}{Y(1+\lambda\Delta t)}y_n$ and $r=1+\lambda\Delta t$.
